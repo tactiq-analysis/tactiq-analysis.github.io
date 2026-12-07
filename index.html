@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TACTIQ · Taekwondo Match Analysis</title>
+<meta name="description" content="Taekwondo match analysis by expert analysts, not AI. Match analysis, opponent scouting and division benchmarks for athletes and coaches. Register on WhatsApp.">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TACTIQ">
+<meta property="og:title" content="TACTIQ · Taekwondo Match Analysis">
+<meta property="og:description" content="Know exactly why you win and lose. Match analysis, opponent scouting and division benchmarks by expert analysts.">
+<meta property="og:image" content="https://tactiq-analysis.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tactiq-analysis.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="claude:search" content="Landing page for TACTIQ, a taekwondo match analysis service. Animated dashboards: a sample match report with fictional athletes and a round 3 comeback replay, TACTIQ numbers, and a division dashboard with tabs for Grand Prix weight categories. Services, how it works, and a registration form that opens WhatsApp. Dark scoreboard look in red and blue, link-in-bio booking page for sports performance analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident sports-tech brand page, link-in-bio for athletes and coaches
+   IDEA a live taekwondo scoreboard and analyst's dashboard: Hong red vs Chung blue
+   PICTURE a real match report that replays the round 3 comeback, then the whole division on one board
+   COLOUR graphite ground, bone ink, Hong red #E3342F, Chung blue #2F6FE4
+   TYPE Montserrat 800 + Inter
+   LAYOUT laptop: title left, live report right; then numbers band, season board, services, steps, form */
+:root{color-scheme:dark;--bg:#0E0F11;--panel:#16181c;--line:#2a2d33;--ink:#F2EFE8;--mute:#a7a39b;--red:#E3342F;--blue:#2F6FE4;--wa:#25D366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+h2{font-size:clamp(30px,3.6vw,42px)}
+p.sub{color:var(--mute);margin:10px 0 28px;max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:#c92823}
+.b-wa{background:var(--wa);color:#0b2414}.b-wa:hover{filter:brightness(.92)}
+.b-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cc{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:#24272d;color:var(--mute);vertical-align:middle}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.top svg{height:46px;width:auto;display:block}
+.top .oct{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.top nav{display:flex;gap:8px;align-items:center}
+.top nav a.l{font-size:15px;color:var(--mute);text-decoration:none;padding:10px}
+.top nav a.l:hover{color:var(--ink)}
+@media(max-width:700px){.top nav a.l{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a href="#" aria-label="TACTIQ home"><svg viewBox="40 40 690 360" role="img" aria-label="TACTIQ"><polyline class="oct" points="223.5,283.0 223.5,154.0 314.7,62.8 443.6,62.8 534.8,154.0 534.8,283.0" fill="none" stroke="#E3342F" stroke-width="12" clip-path="url(#t1)"/><polyline class="oct" points="534.8,154.0 534.8,283.0 443.6,374.2 314.7,374.2 223.5,283.0 223.5,154.0" fill="none" stroke="#2F6FE4" stroke-width="12" clip-path="url(#b1)"/><defs><clipPath id="t1"><rect x="0" y="0" width="768" height="144.5"/></clipPath><clipPath id="b1"><rect x="0" y="292.5" width="768" height="437"/></clipPath></defs><g fill="#F2EFE8" transform="translate(60.0,268.5) scale(0.14286,-0.14286)"><path d="M228 0V568H4V700H614V568H390V0Z"/><path transform="translate(758,0)" d="M-9 0 303 700H463L776 0H606L350 618H414L157 0ZM147 150 190 273H550L594 150Z"/><path transform="translate(1664,0)" d="M418 -12Q337 -12 267.5 14.5Q198 41 147.0 90.0Q96 139 67.5 205.0Q39 271 39 350Q39 429 67.5 495.0Q96 561 147.5 610.0Q199 659 268.0 685.5Q337 712 419 712Q510 712 583.5 680.5Q657 649 707 588L603 492Q567 533 523.0 553.5Q479 574 427 574Q378 574 337.0 558.0Q296 542 266.0 512.0Q236 482 219.5 441.0Q203 400 203 350Q203 300 219.5 259.0Q236 218 266.0 188.0Q296 158 337.0 142.0Q378 126 427 126Q479 126 523.0 146.5Q567 167 603 209L707 113Q657 52 583.5 20.0Q510 -12 418 -12Z"/><path transform="translate(2528,0)" d="M228 0V568H4V700H614V568H390V0Z"/></g><g fill="#E3342F" transform="translate(529.4,268.5) scale(0.14286,-0.14286)"><path d="M83 0V700H245V0Z"/></g><rect x="607.9" y="180.1" width="78.9" height="76.9" rx="6" fill="none" stroke="#E3342F" stroke-width="23.1"/><line x1="659.5" y1="230.5" x2="708.3" y2="282.5" stroke="#E3342F" stroke-width="23.1"/></svg></a>
+  <nav><a class="l" href="#numbers">Numbers</a><a class="l" href="#season">Dashboards</a><a class="l" href="#services">Services</a><a class="btn b-red" href="#register">Register</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(227,52,47,.16),transparent);pointer-events:none;animation:glow 9s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:auto auto -40% -10%;width:55vw;height:55vw;background:radial-gradient(closest-side,rgba(47,111,228,.14),transparent);pointer-events:none;animation:glow 11s ease-in-out infinite alternate-reverse}
+@keyframes glow{to{transform:translate(-6%,8%) scale(1.1)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.hero h1 b{color:var(--red)}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;color:var(--mute)}
+.proof span{display:flex;align-items:center;gap:8px}
+.proof i{width:10px;height:10px;border-radius:2px;display:inline-block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.rep{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.rep header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rep h3{font-size:17px}
+.rep small{color:var(--mute);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:var(--mute)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:14px 0}
+.side{border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.side span{font-size:14px;line-height:1.2}
+.side span em{display:block;font-style:normal;font-size:11px;opacity:.8;letter-spacing:.06em}
+.side.r{background:var(--red)}.side.bl{background:var(--blue)}
+.side b{font:800 30px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.vs{color:var(--mute);font-size:12px;text-align:center;line-height:1.3}
+.vs strong{display:block;color:var(--ink);font-size:13px}
+.rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.rounds div{background:#0E0F11;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mute);position:relative}
+.rounds b{display:block;color:var(--ink);font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rounds div.w::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:2px;background:var(--red)}
+.rounds div.l::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.tl h4,.tech h4{margin:0 0 8px;font:600 13px Inter,sans-serif;color:var(--mute)}
+.tl{margin-bottom:16px}
+.track{position:relative;height:46px;border-radius:8px;background:#0E0F11;border:1px solid var(--line)}
+.track .sweep{position:absolute;top:0;bottom:0;left:0;width:0;background:linear-gradient(90deg,transparent,rgba(242,239,232,.06));border-right:2px solid rgba(242,239,232,.5)}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.dot.on{transform:scale(1)}
+.dot.r{background:var(--red)}.dot.bl{background:var(--blue)}
+.dot.big{box-shadow:0 0 0 3px rgba(227,52,47,.3)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.callout{margin-top:8px;font-size:14px;min-height:2.6em}
+.callout b{color:var(--red)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:13px}
+.bar{height:11px;border-radius:3px;background:#24272d;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lock{margin-top:14px;position:relative}
+.lock .blur{filter:blur(5px);opacity:.5;user-select:none;pointer-events:none}
+.lock .blur p{margin:5px 0;font-size:13px}
+.lock .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:14px}
+.lock .over span{background:#0E0F11;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.wm span{font:800 clamp(56px,9vw,110px)/1 Montserrat,sans-serif;color:#F2EFE8;opacity:.05;transform:rotate(-24deg);letter-spacing:.06em}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0}
+.replay{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:4px 10px;font:600 12px Inter,sans-serif;cursor:pointer}
+.replay:hover{color:var(--ink);border-color:var(--ink)}
+</style>
+<section class="band hero"><div class="wrap">
+  <div class="copy rv">
+    <p class="kick">Taekwondo performance analysis</p>
+    <h1>Know exactly <b>why</b> you win and lose.</h1>
+    <p class="lead">Every point you score and concede, coded exchange by exchange by expert taekwondo analysts. Not AI. You get a clear report and the three things to fix before your next competition.</p>
+    <div class="cta">
+      <a class="btn b-red" href="#register">Register for analysis</a>
+      <a class="btn b-wa" href="https://wa.me/201117714443?text=Hi%20TACTIQ%2C%20I%27d%20like%20to%20know%20more%20about%20match%20analysis." target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+    <div class="proof">
+      <span><i style="background:var(--red)"></i>Athletes from 15+ countries</span>
+      <span><i style="background:var(--blue)"></i>Trusted by Olympic and World champions</span>
+    </div>
+  </div>
+
+  <article class="rep rv" id="rep" aria-label="Sample match report with fictional athletes, Grand Prix men's 68kg quarter-final">
+    <div class="wm" aria-hidden="true"><span>SAMPLE</span></div>
+    <header><h3>Match report · Grand Prix · M-68kg · QF</h3><button class="replay" type="button" id="replay">Replay ↻</button></header>
+    <div class="score">
+      <div class="side r"><span>Tiago Costa<em>POR</em></span><b id="sr">0</b></div>
+      <div class="vs"><strong>Won 2–1</strong>rounds</div>
+      <div class="side bl"><span>Jonas Keller<em>GER</em></span><b id="sb">0</b></div>
+    </div>
+    <div class="rounds">
+      <div id="rd1" class="l">Round 1<b>5 – 7</b></div>
+      <div id="rd2" class="w">Round 2<b>9 – 4</b></div>
+      <div id="rd3" class="w">Round 3<b id="r3s">0 – 0</b></div>
+    </div>
+    <div class="tl">
+      <h4><span class="live">Round 3 replay</span></h4>
+      <div class="track" id="track"><div class="sweep" id="sweep"></div></div>
+      <div class="ticks"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span></div>
+      <p class="callout" id="callout" aria-live="polite">&nbsp;</p>
+    </div>
+    <div class="tech">
+      <h4>Costa's points by technique (whole match)</h4>
+      <div class="rows" id="tech"></div>
+    </div>
+    <div class="lock">
+      <div class="blur" aria-hidden="true">
+        <p>Scoring situations by stance and distance, round by round.</p>
+        <p>Opponent's movement before each score and the reply that worked.</p>
+        <p>Three training priorities for the next tournament.</p>
+      </div>
+      <div class="over"><span>Full report: situations, opponent patterns, 3 fixes</span></div>
+    </div>
+    <p class="note">Sample report: the athletes and numbers are fictional. Real reports stay private to the athlete.</p>
+  </article>
+</div></section>
+
+<style>
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;background:#121316}
+.marq .run{display:flex;gap:40px;width:max-content;animation:marq 40s linear infinite}
+.marq:hover .run{animation-play-state:paused}
+.marq span{font:800 15px Montserrat,sans-serif;letter-spacing:.04em;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:40px}
+.marq span::after{content:"";width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+.marq span:nth-child(even)::after{background:var(--blue)}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-label="Tournaments TACTIQ has analysed"><div class="run" id="marq"></div></div>
+
+<style>
+.nums .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--red);transition:width 1.2s ease}
+.stat:nth-child(even)::before{background:var(--blue)}
+.stat.in::before{width:100%}
+.stat b{display:block;font:800 clamp(40px,5vw,56px)/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:15px;display:block;margin-top:8px}
+@media(max-width:860px){.nums .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band nums" id="numbers"><div class="wrap">
+  <p class="kick rv">TACTIQ in numbers</p>
+  <h2 class="rv">Coded by hand. Checked twice.</h2>
+  <p class="sub rv">Every score, concession and penalty in your matches is logged with its technique, round, time and situation, then compared with the rest of your division.</p>
+  <div class="grid">
+    <div class="stat rv"><b data-to="1000" data-suf="+" data-sep="1">0</b><span>matches in our results database</span></div>
+    <div class="stat rv"><b data-to="30" data-suf="+">0</b><span>tournaments tracked in 2026, from opens to the Grand Prix Final</span></div>
+    <div class="stat rv"><b data-to="15" data-suf="+">0</b><span>countries our athletes come from</span></div>
+    <div class="stat rv"><b data-to="16">0</b><span>weight categories covered, men and women</span></div>
+  </div>
+</div></section>
+
+<style>
+.season .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.board header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+.board h3{font-size:18px}
+.board small{color:var(--mute);font-size:13px}
+.lb{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.lb li{display:grid;grid-template-columns:1.6em minmax(0,1fr) 3.6em;gap:10px;align-items:center}
+.lb .pos{font:800 15px Montserrat,sans-serif;color:var(--mute);text-align:right}
+.lb .who{display:flex;flex-direction:column;gap:4px}
+.lb .nm{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lb .hl{font-size:12px;color:var(--mute)}
+.lb .bar{height:8px}
+.lb .pts{font:600 14px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tab{font:600 14px Inter,sans-serif;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:all .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font:800 34px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.lb li{transition:opacity .3s}
+.lb.swap li{opacity:0}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.story{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .2s,border-color .2s}
+.story:hover{transform:translateY(-3px);border-color:#3b3f46}
+.story p{margin:0}
+.story .t{font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.story b{display:block;font:800 40px/1.05 Montserrat,sans-serif;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.story .n{font-weight:600;font-size:14px}
+.story .d{color:var(--mute);font-size:13px;margin-top:4px}
+.src{color:var(--mute);font-size:12px;margin-top:14px}
+.bm{margin-top:16px;border-radius:14px;padding:18px;background:linear-gradient(135deg,rgba(227,52,47,.16),rgba(47,111,228,.16));border:1px solid var(--line);display:grid;gap:12px;justify-items:start}
+.bm p{margin:0;color:var(--mute)}.bm b{color:var(--ink)}
+@media(max-width:900px){.season .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.stories{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band season" id="season"><div class="wrap">
+  <p class="kick rv">Benchmark</p>
+  <h2 class="rv">Your whole division on one board.</h2>
+  <p class="sub rv">Pick a Grand Prix weight category. This is the kind of dashboard you get with a division benchmark.</p>
+  <div class="tabs rv" role="tablist" aria-label="Weight category" id="tabs"></div>
+  <div class="grid">
+    <div class="board rv" id="board">
+      <header><h3 id="bt">Top 8 · M-68kg</h3><small>Ranking points this season</small></header>
+      <ol class="lb" id="lb"></ol>
+    </div>
+    <div>
+      <div class="kpis rv" id="kpis"></div>
+      <div class="board rv" id="split" style="margin-top:12px">
+        <header><h3>How the division scores</h3><small>share of all points</small></header>
+        <div class="rows" id="srows"></div>
+      </div>
+      <p class="src">Sample dashboard: athletes and numbers are fictional.</p>
+      <div class="bm rv"><p><b>Where do you stand in your division?</b> We build this board for your weight class and put your numbers next to the best.</p><a class="btn b-red" href="#register">Get a benchmark</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#3b3f46}
+.card .tag{width:44px;height:44px;border-radius:10px;display:grid;place-items:center}
+.card h3{font-size:22px}
+.card ul{margin:0;padding-left:18px;color:var(--mute)}
+.card li{margin:4px 0}
+.card .price{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card .price a{color:var(--ink);font-weight:600}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc" id="services"><div class="wrap">
+  <p class="kick rv">Services</p>
+  <h2 class="rv">Three ways we work with you</h2>
+  <p class="sub rv">Each match is coded by hand: every attack, score, concession and penalty, by technique, round and time in the round.</p>
+  <div class="cards">
+    <div class="card rv">
+      <div class="tag" style="background:var(--red)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <h3>Match analysis</h3>
+      <ul><li>Every point scored and conceded, by technique, round and quarter</li><li>Scoring map: head, body, punches, spins</li><li>The 3 fixes that win you the most points</li></ul>
+      <div class="price"><span>Price on request</span><a href="#register">Register</a></div>
+    </div>
+    <div class="card rv">
+      <div class="tag" style="background:var(--blue)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+      <h3>Opponent scouting</h3>
+      <ul><li>Your next opponent's go-to techniques and when they use them</li><li>The situations where they score, and where they don't</li><li>A game plan you can read in two minutes before the match</li></ul>
+      <div class="price"><span>Price on request</span><a href="#register">Register</a></div>
+    </div>
+    <div class="card rv">
+      <div class="tag" style="background:#F2EFE8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0F11" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+      <h3>Division benchmark</h3>
+      <ul><li>Your numbers next to the top athletes in your weight class</li><li>Where you are above the elite level, and where to grow</li><li>Targets for the next season</li></ul>
+      <div class="price"><span>Price on request</span><a href="#register">Register</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:0;left:0;height:3px;width:100%;background:var(--line)}
+.steps::after{content:"";position:absolute;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--blue));transition:width 1.6s ease}
+.steps.in::after{width:100%}
+.step{padding:18px 18px 0 0;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:0;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--bg);border:3px solid var(--red);display:grid;place-items:center;font:800 13px Montserrat,sans-serif}
+.step:nth-child(even)::before{border-color:var(--blue)}
+.step h3{font-size:18px;margin:22px 0 6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);padding-left:22px;gap:18px}.steps::before,.steps::after{width:3px;height:100%;top:0}.steps::after{height:0;transition:height 1.6s ease;background:linear-gradient(var(--red),var(--blue))}.steps.in::after{width:3px;height:100%}.step{padding:0}.step::before{left:-36px;top:0}.step h3{margin-top:2px}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+  <p class="kick rv">How it works</p>
+  <h2 class="rv">You fight. We study the video. You get answers.</h2>
+  <p class="sub rv">From registration to report, everything happens on WhatsApp.</p>
+  <div class="steps rv" id="steps">
+    <div class="step"><h3>Register</h3><p>Fill in the form below. It opens WhatsApp with your details ready to send.</p></div>
+    <div class="step"><h3>Send your matches</h3><p>Share video links of your matches, or of the opponent you want scouted.</p></div>
+    <div class="step"><h3>We code every exchange</h3><p>Our analysts tag each attack, score and concession by hand.</p></div>
+    <div class="step"><h3>Get your report</h3><p>A clear report, your key numbers and the fixes to train next.</p></div>
+  </div>
+</div></section>
+
+<style>
+.reg .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:grid;gap:6px}
+.f.w{grid-column:1/-1}
+label,.lg{font-size:14px;font-weight:600}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#0E0F11;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:#3b3f46}
+textarea{min-height:84px;resize:vertical}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:flex;align-items:center;gap:8px;font-weight:500;background:#0E0F11;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+.err{color:#ff8a85;font-size:14px;min-height:1.2em;grid-column:1/-1;margin:0}
+.done{grid-column:1/-1;display:none;gap:10px}
+.done.on{display:grid}
+.done pre{white-space:pre-wrap;background:#0E0F11;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;margin:0}
+.done .cta{gap:10px}
+.contact{color:var(--mute);margin-top:18px;font-size:15px}
+.contact b{color:var(--ink);white-space:nowrap}
+@media(max-width:860px){.reg .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band reg" id="register"><div class="wrap">
+  <div class="rv">
+    <p class="kick">Register</p>
+    <h2>Register for your analysis</h2>
+    <p class="sub">Tell us who you are and what you need. We reply on WhatsApp with the next steps and the price for your request.</p>
+    <p class="contact">WhatsApp: <b>+20 111 771 4443</b><br>Instagram: <a href="https://www.instagram.com/_tactiq/" target="_blank" rel="noopener"><b>@_tactiq</b></a></p>
+  </div>
+  <form id="f" class="rv" novalidate>
+    <div class="f"><label for="nm">Full name</label><input id="nm" autocomplete="name" required></div>
+    <div class="f"><label for="ct">Country</label><input id="ct" autocomplete="country-name" required></div>
+    <div class="f"><label for="wc">Weight category</label>
+      <select id="wc"><option value="">Choose</option><optgroup label="Men"><option>M -54kg</option><option>M -58kg</option><option>M -63kg</option><option>M -68kg</option><option>M -74kg</option><option>M -80kg</option><option>M -87kg</option><option>M +87kg</option></optgroup><optgroup label="Women"><option>W -46kg</option><option>W -49kg</option><option>W -53kg</option><option>W -57kg</option><option>W -62kg</option><option>W -67kg</option><option>W -73kg</option><option>W +73kg</option></optgroup><option>Other</option></select></div>
+    <div class="f"><label for="lv">Level</label>
+      <select id="lv"><option value="">Choose</option><option>Cadet</option><option>Junior</option><option>U21</option><option>Senior</option><option>Coach / team</option></select></div>
+    <div class="f w"><span class="lg" id="svl">What do you need?</span>
+      <div class="chk" role="group" aria-labelledby="svl">
+        <label><input type="checkbox" name="sv" value="Match analysis" checked>Match analysis</label>
+        <label><input type="checkbox" name="sv" value="Opponent scouting">Opponent scouting</label>
+        <label><input type="checkbox" name="sv" value="Division benchmark">Division benchmark</label>
+      </div></div>
+    <div class="f"><label for="nx">Next competition</label><input id="nx" placeholder="e.g. European U21, Split"></div>
+    <div class="f"><label for="ig">Instagram (optional)</label><input id="ig" placeholder="@yourname"></div>
+    <div class="f w"><label for="vd">Match video links (optional)</label><textarea id="vd" placeholder="YouTube or Drive links, one per line"></textarea></div>
+    <p class="err" id="er" role="alert"></p>
+    <div class="f w"><button class="btn b-red" type="submit">Continue on WhatsApp</button></div>
+    <div class="done" id="dn">
+      <p style="margin:0">Your message is ready. Tap the button to open WhatsApp and send it.</p>
+      <pre id="msg"></pre>
+      <div class="cta"><a class="btn b-wa" id="wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn b-ghost" type="button" id="cp">Copy message</button></div>
+    </div>
+  </form>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>TACTIQ · Taekwondo performance analysis · Working with athletes worldwide</span>
+  <span>Your matches, our analysis.</span>
+</div></footer>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* ---------- data (from the TACTIQ match log, Astana GP Final 2026, QF) ---------- */
+const R3=[ // [seconds, who, points, label]  who: s = Costa, p = Keller
+  [24,'p',2,'Keller body kick'],
+  [47,'s',2,'Costa answers with a body kick'],
+  [66,'p',3,'Keller head kick'],
+  [88,'p',2,'Keller body kick. Costa trails 2–7'],
+  [101,'s',1,'Costa punch. 3–7 with 19 seconds left'],
+  [109,'s',3,'Head kick! 6–7'],
+  [113,'s',3,'Head kick again! 9–7'],
+  [117,'s',3,'Third head kick in 8 seconds. 12–7, Costa wins the match'],
+];
+const RUN=[[0,2],[2,2],[2,5],[2,7],[3,7],[6,7],[9,7],[12,7]];
+const TECH=[['Head kick',12,'var(--red)'],['Body kick',8,'var(--red)'],['Punch',3,'var(--red)'],['Penalty points won',3,'#a7a39b']];
+const W={"M-58": {"rows": [["Milan Kovač", "CRO", 169.34], ["Bram de Vries", "NED", 163.12], ["Jakub Nowak", "POL", 156.15], ["Théo Laurent", "FRA", 136.01], ["Emre Yıldız", "TUR", 132.95], ["Jonas Keller", "GER", 97.42], ["Luca Ferraro", "ITA", 63.21], ["Tiago Costa", "POR", 59.63]], "k": {"ppm": 10.6, "r3": 36, "coded": 140, "tech": [["Body kick", 43], ["Head kick", 26], ["Punch", 12], ["Spinning", 6], ["Penalty points", 13]]}}, "M-68": {"rows": [["Marco Bellini", "ITA", 182.45], ["Bence Varga", "HUN", 173.34], ["Jakub Nowak", "POL", 165.15], ["Oskar Lindqvist", "SWE", 116.1], ["Viktor Holm", "DEN", 106.67], ["Adrien Moreau", "FRA", 82.26], ["Rafael Pereira", "POR", 64.49], ["Tiago Costa", "POR", 55.07]], "k": {"ppm": 10.9, "r3": 33, "coded": 128, "tech": [["Body kick", 44], ["Head kick", 24], ["Punch", 7], ["Spinning", 11], ["Penalty points", 14]]}}, "M-80": {"rows": [["Viktor Holm", "DEN", 181.22], ["Oskar Lindqvist", "SWE", 170.03], ["Tiago Costa", "POR", 159.44], ["Adrien Moreau", "FRA", 109.7], ["Daniel Novák", "CZE", 94.54], ["Dario Rossi", "ITA", 90.07], ["Bram de Vries", "NED", 82.67], ["Hugo Martín", "ESP", 70.15]], "k": {"ppm": 13.5, "r3": 33, "coded": 96, "tech": [["Body kick", 37], ["Head kick", 35], ["Punch", 7], ["Spinning", 8], ["Penalty points", 13]]}}, "W-49": {"rows": [["Maja Petrović", "SRB", 163.21], ["Chiara Conti", "ITA", 149.3], ["Julia Bauer", "AUT", 136.54], ["Inès Bernard", "BEL", 134.36], ["Marta Silva", "POR", 105.19], ["Katerina Nikolaou", "GRE", 95.41], ["Greta Nilsson", "SWE", 84.69], ["Mia Jensen", "DEN", 72.65]], "k": {"ppm": 10.4, "r3": 38, "coded": 140, "tech": [["Body kick", 36], ["Head kick", 30], ["Punch", 11], ["Spinning", 10], ["Penalty points", 13]]}}, "W-57": {"rows": [["Julia Bauer", "AUT", 174.26], ["Alba Torres", "ESP", 165.81], ["Zoé Lefèvre", "FRA", 134.86], ["Mia Jensen", "DEN", 127.72], ["Sofia Romano", "ITA", 91.43], ["Vera Novak", "SLO", 90.0], ["Greta Nilsson", "SWE", 81.52], ["Lina Schmidt", "GER", 57.15]], "k": {"ppm": 10.2, "r3": 37, "coded": 156, "tech": [["Body kick", 41], ["Head kick", 38], ["Punch", 7], ["Spinning", 5], ["Penalty points", 9]]}}, "W-67": {"rows": [["Anna Szabó", "HUN", 184.92], ["Elena García", "ESP", 172.03], ["Irene Papadaki", "GRE", 150.82], ["Léa Dubois", "FRA", 150.81], ["Maja Petrović", "SRB", 146.48], ["Vera Novak", "SLO", 125.99], ["Katerina Nikolaou", "GRE", 96.46], ["Nora Berg", "NOR", 64.78]], "k": {"ppm": 13.8, "r3": 46, "coded": 96, "tech": [["Body kick", 46], ["Head kick", 30], ["Punch", 8], ["Spinning", 7], ["Penalty points", 9]]}}};
+const EVENTS=['Astana Grand Prix Final','Muju Grand Prix','Paris Grand Prix','Roma Grand Prix','European Championships','Asian Championships','African Championships','President\'s Cup','Portugal Open','Spanish Open','Bosnia Open','Fujairah Open','European Clubs Championship','Arab Cup'];
+
+/* ---------- build static parts ---------- */
+$('marq').innerHTML=[...EVENTS,...EVENTS].map(e=>`<span>${e}</span>`).join('');
+$('tech').innerHTML=TECH.map(([t,v,c])=>`<div class="row"><span>${t}</span><div class="bar"><i data-w="${v/12*100}" style="background:${c}"></i></div><span class="n">${v}</span></div>`).join('');
+/* ---------- division dashboard ---------- */
+let cur='M-68';
+$('tabs').innerHTML=Object.keys(W).map(w=>`<button class="tab" role="tab" aria-selected="${w===cur}" data-w="${w}">${w}kg</button>`).join('');
+function drawDiv(w,animate){
+  cur=w;const d=W[w],top=d.rows[0][2];
+  $('tabs').querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.w===w));
+  $('bt').textContent='Top 8 · '+w+'kg';
+  $('lb').innerHTML=d.rows.map(([n,c,p],i)=>`<li><span class="pos">${i+1}</span><div class="who"><span class="nm">${n} <span class="cc">${c}</span></span><div class="bar"><i data-w="${p/top*100}" style="background:${i===0?'var(--red)':i===1?'var(--blue)':'#5b5f66'}"></i></div></div><span class="pts" data-to="${p}" data-dec="2">0</span></li>`).join('');
+  $('kpis').innerHTML=[[d.k.ppm,1,'','points per match'],[d.k.tech[1][1],0,'%','of points from head kicks'],[d.k.r3,0,'%','of points scored in round 3']].map(([v,dec,suf,l])=>`<div class="kpi"><b data-to="${v}" data-dec="${dec}" data-suf="${suf}">0</b><span>${l}</span></div>`).join('');
+  const mx=Math.max(...d.k.tech.map(x=>x[1]));
+  $('srows').innerHTML=d.k.tech.map(([t,v],i)=>`<div class="row"><span>${t}</span><div class="bar"><i data-w="${v/mx*100}" style="background:${['var(--red)','var(--blue)','#a7a39b','#5b5f66','#3b3f46'][i]}"></i></div><span class="n">${v}%</span></div>`).join('');
+  if(animate){[$('board'),$('kpis'),$('split')].forEach(r=>{r.querySelectorAll('[data-to]').forEach(el=>count(el));setTimeout(()=>bars(r),30)})}
+}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)drawDiv(t.dataset.w,true)});
+
+/* ---------- helpers ---------- */
+function count(el){
+  const to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
+  if(RM){el.textContent=(el.dataset.sep?to.toLocaleString('en-US'):to.toFixed(dec))+suf;return}
+  const t0=performance.now(),d=1400;
+  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(el.dataset.sep?Math.round(to*e).toLocaleString('en-US'):(to*e).toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0);
+}
+function bars(root){root.querySelectorAll('.bar i[data-w]').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',RM?0:i*90))}
+
+/* ---------- match replay ---------- */
+const track=$('track'),sweep=$('sweep'),call=$('callout'),r3s=$('r3s'),sr=$('sr'),sb=$('sb');
+let timers=[];
+function placeDots(){
+  track.querySelectorAll('.dot').forEach(d=>d.remove());
+  R3.forEach(([s,w,p],i)=>{const d=document.createElement('span');d.className='dot '+(w==='s'?'r':'bl')+(i>=5?' big':'');d.style.left=(s/120*100)+'%';d.id='d'+i;track.appendChild(d)});
+}
+function setScore(a,b){r3s.textContent=a+' – '+b;sr.textContent=5+9+a;sb.textContent=7+4+b}
+function replay(){
+  timers.forEach(clearTimeout);timers=[];placeDots();
+  // running scores after each event (penalties included)
+  const run=RUN;
+  if(RM){R3.forEach((_,i)=>$('d'+i).classList.add('on'));setScore(12,7);sweep.style.width='100%';call.innerHTML='<b>9 points in the last 11 seconds</b> turned 3–7 into a 12–7 win.';bars($('rep'));return}
+  setScore(0,0);call.innerHTML='&nbsp;';sweep.style.transition='none';sweep.style.width='0';
+  $('rep').querySelectorAll('.bar i').forEach(b=>{b.style.transition='none';b.style.width='0'});
+  void sweep.offsetWidth;
+  $('rep').querySelectorAll('.bar i').forEach(b=>b.style.transition='');
+  const total=6000; // 120 s of fight in 6 s
+  sweep.style.transition=`width ${total}ms linear`;sweep.style.width='100%';
+  R3.forEach(([s,w,p,txt],i)=>timers.push(setTimeout(()=>{
+    $('d'+i).classList.add('on');setScore(...run[i]);
+    call.innerHTML=(i>=5?'<b>'+txt+'</b>':txt);
+  },s/120*total)));
+  timers.push(setTimeout(()=>{call.innerHTML='<b>9 points in the last 11 seconds</b> turned 3–7 into a 12–7 win.';bars($('rep'))},total+400));
+}
+$('replay').addEventListener('click',replay);
+drawDiv(cur,false);
+setScore(0,0);placeDots();
+
+/* ---------- scroll reveals ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+  el.classList.add('in');
+  el.querySelectorAll('[data-to]').forEach(count);
+  if(el.matches('[data-to]'))count(el);
+  if(el.id==='board'||el.id==='split')bars(el);
+  if(el.id==='rep')setTimeout(replay,RM?0:500);
+}),{threshold:.25});
+document.querySelectorAll('.rv,.stat').forEach(el=>io.observe(el));
+
+/* ---------- form ---------- */
+const f=$('f'),er=$('er'),dn=$('dn'),msg=$('msg'),wa=$('wa');
+const val=id=>$(id).value.trim();
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const sv=[...f.querySelectorAll('input[name=sv]:checked')].map(x=>x.value);
+  const miss=[];
+  if(!val('nm'))miss.push('name');
+  if(!val('ct'))miss.push('country');
+  if(!sv.length)miss.push('a service');
+  if(miss.length){er.textContent='Please add your '+miss.join(', ')+'.';dn.classList.remove('on');return}
+  er.textContent='';
+  const lines=['Hi TACTIQ, I want to register for analysis.','','Name: '+val('nm'),'Country: '+val('ct')];
+  if(val('wc'))lines.push('Weight category: '+val('wc'));
+  if(val('lv'))lines.push('Level: '+val('lv'));
+  lines.push('Service: '+sv.join(', '));
+  if(val('nx'))lines.push('Next competition: '+val('nx'));
+  if(val('ig'))lines.push('Instagram: '+val('ig'));
+  if(val('vd'))lines.push('Videos:\n'+val('vd'));
+  const t=lines.join('\n');
+  msg.textContent=t;
+  wa.href='https://wa.me/201117714443?text='+encodeURIComponent(t);
+  dn.classList.add('on');
+  dn.scrollIntoView({block:'nearest'});
+});
+$('cp').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(msg.textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the text to copy'}
+});
+}
+</script>
+</body>
+</html>
