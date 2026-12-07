@@ -47,10 +47,11 @@ p.sub{color:var(--mute);margin:10px 0 28px;max-width:40em}
 .b-wa{background:var(--wa);color:#0b2414}.b-wa:hover{filter:brightness(.92)}
 .b-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.b-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .cc{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:#24272d;color:var(--mute);vertical-align:middle}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in,.shown .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500);</script>
 </head>
 <body>
 
@@ -406,7 +407,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 
-/* ---------- data (from the TACTIQ match log, Astana GP Final 2026, QF) ---------- */
+/* ---------- data (sample, fictional) ---------- */
 const R3=[ // [seconds, who, points, label]  who: s = Costa, p = Keller
   [24,'p',2,'Keller body kick'],
   [47,'s',2,'Costa answers with a body kick'],
@@ -422,6 +423,16 @@ const TECH=[['Head kick',12,'var(--red)'],['Body kick',8,'var(--red)'],['Punch',
 const W={"M-58": {"rows": [["Milan Kovač", "CRO", 169.34], ["Bram de Vries", "NED", 163.12], ["Jakub Nowak", "POL", 156.15], ["Théo Laurent", "FRA", 136.01], ["Emre Yıldız", "TUR", 132.95], ["Jonas Keller", "GER", 97.42], ["Luca Ferraro", "ITA", 63.21], ["Tiago Costa", "POR", 59.63]], "k": {"ppm": 10.6, "r3": 36, "coded": 140, "tech": [["Body kick", 43], ["Head kick", 26], ["Punch", 12], ["Spinning", 6], ["Penalty points", 13]]}}, "M-68": {"rows": [["Marco Bellini", "ITA", 182.45], ["Bence Varga", "HUN", 173.34], ["Jakub Nowak", "POL", 165.15], ["Oskar Lindqvist", "SWE", 116.1], ["Viktor Holm", "DEN", 106.67], ["Adrien Moreau", "FRA", 82.26], ["Rafael Pereira", "POR", 64.49], ["Tiago Costa", "POR", 55.07]], "k": {"ppm": 10.9, "r3": 33, "coded": 128, "tech": [["Body kick", 44], ["Head kick", 24], ["Punch", 7], ["Spinning", 11], ["Penalty points", 14]]}}, "M-80": {"rows": [["Viktor Holm", "DEN", 181.22], ["Oskar Lindqvist", "SWE", 170.03], ["Tiago Costa", "POR", 159.44], ["Adrien Moreau", "FRA", 109.7], ["Daniel Novák", "CZE", 94.54], ["Dario Rossi", "ITA", 90.07], ["Bram de Vries", "NED", 82.67], ["Hugo Martín", "ESP", 70.15]], "k": {"ppm": 13.5, "r3": 33, "coded": 96, "tech": [["Body kick", 37], ["Head kick", 35], ["Punch", 7], ["Spinning", 8], ["Penalty points", 13]]}}, "W-49": {"rows": [["Maja Petrović", "SRB", 163.21], ["Chiara Conti", "ITA", 149.3], ["Julia Bauer", "AUT", 136.54], ["Inès Bernard", "BEL", 134.36], ["Marta Silva", "POR", 105.19], ["Katerina Nikolaou", "GRE", 95.41], ["Greta Nilsson", "SWE", 84.69], ["Mia Jensen", "DEN", 72.65]], "k": {"ppm": 10.4, "r3": 38, "coded": 140, "tech": [["Body kick", 36], ["Head kick", 30], ["Punch", 11], ["Spinning", 10], ["Penalty points", 13]]}}, "W-57": {"rows": [["Julia Bauer", "AUT", 174.26], ["Alba Torres", "ESP", 165.81], ["Zoé Lefèvre", "FRA", 134.86], ["Mia Jensen", "DEN", 127.72], ["Sofia Romano", "ITA", 91.43], ["Vera Novak", "SLO", 90.0], ["Greta Nilsson", "SWE", 81.52], ["Lina Schmidt", "GER", 57.15]], "k": {"ppm": 10.2, "r3": 37, "coded": 156, "tech": [["Body kick", 41], ["Head kick", 38], ["Punch", 7], ["Spinning", 5], ["Penalty points", 9]]}}, "W-67": {"rows": [["Anna Szabó", "HUN", 184.92], ["Elena García", "ESP", 172.03], ["Irene Papadaki", "GRE", 150.82], ["Léa Dubois", "FRA", 150.81], ["Maja Petrović", "SRB", 146.48], ["Vera Novak", "SLO", 125.99], ["Katerina Nikolaou", "GRE", 96.46], ["Nora Berg", "NOR", 64.78]], "k": {"ppm": 13.8, "r3": 46, "coded": 96, "tech": [["Body kick", 46], ["Head kick", 30], ["Punch", 8], ["Spinning", 7], ["Penalty points", 9]]}}};
 const EVENTS=['Astana Grand Prix Final','Muju Grand Prix','Paris Grand Prix','Roma Grand Prix','European Championships','Asian Championships','African Championships','President\'s Cup','Portugal Open','Spanish Open','Bosnia Open','Fujairah Open','European Clubs Championship','Arab Cup'];
 
+/* ---------- helpers ---------- */
+function count(el){
+  const to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
+  if(RM){el.textContent=(el.dataset.sep?to.toLocaleString('en-US'):to.toFixed(dec))+suf;return}
+  const t0=performance.now(),d=1400;
+  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(el.dataset.sep?Math.round(to*e).toLocaleString('en-US'):(to*e).toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0);
+}
+function bars(root){root.querySelectorAll('.bar i[data-w]').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',RM?0:i*90))}
+
+try{
 /* ---------- build static parts ---------- */
 $('marq').innerHTML=[...EVENTS,...EVENTS].map(e=>`<span>${e}</span>`).join('');
 $('tech').innerHTML=TECH.map(([t,v,c])=>`<div class="row"><span>${t}</span><div class="bar"><i data-w="${v/12*100}" style="background:${c}"></i></div><span class="n">${v}</span></div>`).join('');
@@ -439,15 +450,6 @@ function drawDiv(w,animate){
   if(animate){[$('board'),$('kpis'),$('split')].forEach(r=>{r.querySelectorAll('[data-to]').forEach(el=>count(el));setTimeout(()=>bars(r),30)})}
 }
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)drawDiv(t.dataset.w,true)});
-
-/* ---------- helpers ---------- */
-function count(el){
-  const to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
-  if(RM){el.textContent=(el.dataset.sep?to.toLocaleString('en-US'):to.toFixed(dec))+suf;return}
-  const t0=performance.now(),d=1400;
-  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(el.dataset.sep?Math.round(to*e).toLocaleString('en-US'):(to*e).toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0);
-}
-function bars(root){root.querySelectorAll('.bar i[data-w]').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',RM?0:i*90))}
 
 /* ---------- match replay ---------- */
 const track=$('track'),sweep=$('sweep'),call=$('callout'),r3s=$('r3s'),sr=$('sr'),sb=$('sb');
@@ -478,16 +480,21 @@ $('replay').addEventListener('click',replay);
 drawDiv(cur,false);
 setScore(0,0);placeDots();
 
-/* ---------- scroll reveals ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+hooks.replay=replay;
+}catch(e){console.error(e)}
+/* ---------- scroll reveals (first, so content always shows) ---------- */
+const hooks={};
+function reveal(el){
   el.classList.add('in');
-  el.querySelectorAll('[data-to]').forEach(count);
-  if(el.matches('[data-to]'))count(el);
+  try{el.querySelectorAll('[data-to]').forEach(count);if(el.matches('[data-to]'))count(el);
   if(el.id==='board'||el.id==='split')bars(el);
-  if(el.id==='rep')setTimeout(replay,RM?0:500);
-}),{threshold:.25});
-document.querySelectorAll('.rv,.stat').forEach(el=>io.observe(el));
+  if(el.id==='rep'&&hooks.replay)setTimeout(hooks.replay,RM?0:500);}catch(e){}
+}
+const rvs=document.querySelectorAll('.rv,.stat');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);reveal(e.target)}}),{threshold:0.05,rootMargin:'0px 0px -5% 0px'});
+  rvs.forEach(el=>io.observe(el));
+}else{rvs.forEach(reveal)}
 
 /* ---------- form ---------- */
 const f=$('f'),er=$('er'),dn=$('dn'),msg=$('msg'),wa=$('wa');
