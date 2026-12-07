@@ -51,7 +51,7 @@ p.sub{color:var(--mute);margin:10px 0 28px;max-width:40em}
 .js .rv.in,.shown .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
-<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500);</script>
+<script>window.__errs=[];window.onerror=function(m,u,l,c){window.__errs.push(m+' @'+l+':'+c);if(location.search.indexOf('debug')>-1){var d=document.getElementById('dbg')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'dbg'}));d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#300;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap;margin:0';d.textContent=window.__errs.join('\n')}};</script><script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500);</script>
 </head>
 <body>
 
@@ -152,24 +152,24 @@ p.sub{color:var(--mute);margin:10px 0 28px;max-width:40em}
     <div class="wm" aria-hidden="true"><span>SAMPLE</span></div>
     <header><h3>Match report · Grand Prix · M-68kg · QF</h3><button class="replay" type="button" id="replay">Replay ↻</button></header>
     <div class="score">
-      <div class="side r"><span>Tiago Costa<em>POR</em></span><b id="sr">0</b></div>
+      <div class="side r"><span>Tiago Costa<em>POR</em></span><b id="sr">26</b></div>
       <div class="vs"><strong>Won 2–1</strong>rounds</div>
-      <div class="side bl"><span>Jonas Keller<em>GER</em></span><b id="sb">0</b></div>
+      <div class="side bl"><span>Jonas Keller<em>GER</em></span><b id="sb">18</b></div>
     </div>
     <div class="rounds">
       <div id="rd1" class="l">Round 1<b>5 – 7</b></div>
       <div id="rd2" class="w">Round 2<b>9 – 4</b></div>
-      <div id="rd3" class="w">Round 3<b id="r3s">0 – 0</b></div>
+      <div id="rd3" class="w">Round 3<b id="r3s">12 – 7</b></div>
     </div>
     <div class="tl">
       <h4><span class="live">Round 3 replay</span></h4>
       <div class="track" id="track"><div class="sweep" id="sweep"></div></div>
       <div class="ticks"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span></div>
-      <p class="callout" id="callout" aria-live="polite">&nbsp;</p>
+      <p class="callout" id="callout" aria-live="polite"><b>9 points in the last 11 seconds</b> turned 3–7 into a 12–7 win.</p>
     </div>
     <div class="tech">
       <h4>Costa's points by technique (whole match)</h4>
-      <div class="rows" id="tech"></div>
+      <div class="rows" id="tech"><div class="row"><span>Head kick</span><div class="bar"><i data-w="100.00" style="width:100.00%;background:var(--red)"></i></div><span class="n">12</span></div><div class="row"><span>Body kick</span><div class="bar"><i data-w="66.67" style="width:66.67%;background:var(--red)"></i></div><span class="n">8</span></div><div class="row"><span>Punch</span><div class="bar"><i data-w="25.00" style="width:25.00%;background:var(--red)"></i></div><span class="n">3</span></div><div class="row"><span>Penalty points won</span><div class="bar"><i data-w="25.00" style="width:25.00%;background:#a7a39b"></i></div><span class="n">3</span></div></div>
     </div>
     <div class="lock">
       <div class="blur" aria-hidden="true">
@@ -192,7 +192,7 @@ p.sub{color:var(--mute);margin:10px 0 28px;max-width:40em}
 .marq span:nth-child(even)::after{background:var(--blue)}
 @keyframes marq{to{transform:translateX(-50%)}}
 </style>
-<div class="marq" aria-label="Tournaments TACTIQ has analysed"><div class="run" id="marq"></div></div>
+<div class="marq" aria-label="Tournaments TACTIQ has analysed"><div class="run" id="marq"><span>Astana Grand Prix Final</span><span>Muju Grand Prix</span><span>Paris Grand Prix</span><span>Roma Grand Prix</span><span>European Championships</span><span>Asian Championships</span><span>African Championships</span><span>President's Cup</span><span>Portugal Open</span><span>Spanish Open</span><span>Bosnia Open</span><span>Fujairah Open</span><span>European Clubs Championship</span><span>Arab Cup</span><span>Astana Grand Prix Final</span><span>Muju Grand Prix</span><span>Paris Grand Prix</span><span>Roma Grand Prix</span><span>European Championships</span><span>Asian Championships</span><span>African Championships</span><span>President's Cup</span><span>Portugal Open</span><span>Spanish Open</span><span>Bosnia Open</span><span>Fujairah Open</span><span>European Clubs Championship</span><span>Arab Cup</span></div></div>
 
 <style>
 .nums .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -209,10 +209,10 @@ p.sub{color:var(--mute);margin:10px 0 28px;max-width:40em}
   <h2 class="rv">Coded by hand. Checked twice.</h2>
   <p class="sub rv">Every score, concession and penalty in your matches is logged with its technique, round, time and situation, then compared with the rest of your division.</p>
   <div class="grid">
-    <div class="stat rv"><b data-to="1000" data-suf="+" data-sep="1">0</b><span>matches in our results database</span></div>
-    <div class="stat rv"><b data-to="30" data-suf="+">0</b><span>tournaments tracked in 2026, from opens to the Grand Prix Final</span></div>
-    <div class="stat rv"><b data-to="15" data-suf="+">0</b><span>countries our athletes come from</span></div>
-    <div class="stat rv"><b data-to="16">0</b><span>weight categories covered, men and women</span></div>
+    <div class="stat rv"><b data-to="1000" data-suf="+" data-sep="1">1,000+</b><span>matches in our results database</span></div>
+    <div class="stat rv"><b data-to="30" data-suf="+">30+</b><span>tournaments tracked in 2026, from opens to the Grand Prix Final</span></div>
+    <div class="stat rv"><b data-to="15" data-suf="+">15+</b><span>countries our athletes come from</span></div>
+    <div class="stat rv"><b data-to="16">16</b><span>weight categories covered, men and women</span></div>
   </div>
 </div></section>
 
@@ -258,17 +258,17 @@ p.sub{color:var(--mute);margin:10px 0 28px;max-width:40em}
   <p class="kick rv">Benchmark</p>
   <h2 class="rv">Your whole division on one board.</h2>
   <p class="sub rv">Pick a Grand Prix weight category. This is the kind of dashboard you get with a division benchmark.</p>
-  <div class="tabs rv" role="tablist" aria-label="Weight category" id="tabs"></div>
+  <div class="tabs rv" role="tablist" aria-label="Weight category" id="tabs"><button class="tab" role="tab" aria-selected="false" data-w="M-58">M-58kg</button><button class="tab" role="tab" aria-selected="true" data-w="M-68">M-68kg</button><button class="tab" role="tab" aria-selected="false" data-w="M-80">M-80kg</button><button class="tab" role="tab" aria-selected="false" data-w="W-49">W-49kg</button><button class="tab" role="tab" aria-selected="false" data-w="W-57">W-57kg</button><button class="tab" role="tab" aria-selected="false" data-w="W-67">W-67kg</button></div>
   <div class="grid">
     <div class="board rv" id="board">
       <header><h3 id="bt">Top 8 · M-68kg</h3><small>Ranking points this season</small></header>
-      <ol class="lb" id="lb"></ol>
+      <ol class="lb" id="lb"><li><span class="pos">1</span><div class="who"><span class="nm">Marco Bellini <span class="cc">ITA</span></span><div class="bar"><i data-w="100.00" style="width:100.00%;background:var(--red)"></i></div></div><span class="pts" data-to="182.45" data-dec="2">182.45</span></li><li><span class="pos">2</span><div class="who"><span class="nm">Bence Varga <span class="cc">HUN</span></span><div class="bar"><i data-w="95.01" style="width:95.01%;background:var(--blue)"></i></div></div><span class="pts" data-to="173.34" data-dec="2">173.34</span></li><li><span class="pos">3</span><div class="who"><span class="nm">Jakub Nowak <span class="cc">POL</span></span><div class="bar"><i data-w="90.52" style="width:90.52%;background:#5b5f66"></i></div></div><span class="pts" data-to="165.15" data-dec="2">165.15</span></li><li><span class="pos">4</span><div class="who"><span class="nm">Oskar Lindqvist <span class="cc">SWE</span></span><div class="bar"><i data-w="63.63" style="width:63.63%;background:#5b5f66"></i></div></div><span class="pts" data-to="116.1" data-dec="2">116.10</span></li><li><span class="pos">5</span><div class="who"><span class="nm">Viktor Holm <span class="cc">DEN</span></span><div class="bar"><i data-w="58.47" style="width:58.47%;background:#5b5f66"></i></div></div><span class="pts" data-to="106.67" data-dec="2">106.67</span></li><li><span class="pos">6</span><div class="who"><span class="nm">Adrien Moreau <span class="cc">FRA</span></span><div class="bar"><i data-w="45.09" style="width:45.09%;background:#5b5f66"></i></div></div><span class="pts" data-to="82.26" data-dec="2">82.26</span></li><li><span class="pos">7</span><div class="who"><span class="nm">Rafael Pereira <span class="cc">POR</span></span><div class="bar"><i data-w="35.35" style="width:35.35%;background:#5b5f66"></i></div></div><span class="pts" data-to="64.49" data-dec="2">64.49</span></li><li><span class="pos">8</span><div class="who"><span class="nm">Tiago Costa <span class="cc">POR</span></span><div class="bar"><i data-w="30.18" style="width:30.18%;background:#5b5f66"></i></div></div><span class="pts" data-to="55.07" data-dec="2">55.07</span></li></ol>
     </div>
     <div>
-      <div class="kpis rv" id="kpis"></div>
+      <div class="kpis rv" id="kpis"><div class="kpi"><b data-to="10.9" data-dec="1" data-suf="">10.9</b><span>points per match</span></div><div class="kpi"><b data-to="24" data-dec="0" data-suf="%">24%</b><span>of points from head kicks</span></div><div class="kpi"><b data-to="33" data-dec="0" data-suf="%">33%</b><span>of points scored in round 3</span></div></div>
       <div class="board rv" id="split" style="margin-top:12px">
         <header><h3>How the division scores</h3><small>share of all points</small></header>
-        <div class="rows" id="srows"></div>
+        <div class="rows" id="srows"><div class="row"><span>Body kick</span><div class="bar"><i data-w="100.00" style="width:100.00%;background:var(--red)"></i></div><span class="n">44%</span></div><div class="row"><span>Head kick</span><div class="bar"><i data-w="54.55" style="width:54.55%;background:var(--blue)"></i></div><span class="n">24%</span></div><div class="row"><span>Punch</span><div class="bar"><i data-w="15.91" style="width:15.91%;background:#a7a39b"></i></div><span class="n">7%</span></div><div class="row"><span>Spinning</span><div class="bar"><i data-w="25.00" style="width:25.00%;background:#5b5f66"></i></div><span class="n">11%</span></div><div class="row"><span>Penalty points</span><div class="bar"><i data-w="31.82" style="width:31.82%;background:#3b3f46"></i></div><span class="n">14%</span></div></div>
       </div>
       <p class="src">Sample dashboard: athletes and numbers are fictional.</p>
       <div class="bm rv"><p><b>Where do you stand in your division?</b> We build this board for your weight class and put your numbers next to the best.</p><a class="btn b-red" href="#register">Get a benchmark</a></div>
@@ -403,128 +403,142 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></footer>
 
 <script>
-{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $=id=>document.getElementById(id);
-
-/* ---------- data (sample, fictional) ---------- */
-const R3=[ // [seconds, who, points, label]  who: s = Costa, p = Keller
-  [24,'p',2,'Keller body kick'],
-  [47,'s',2,'Costa answers with a body kick'],
-  [66,'p',3,'Keller head kick'],
-  [88,'p',2,'Keller body kick. Costa trails 2–7'],
-  [101,'s',1,'Costa punch. 3–7 with 19 seconds left'],
-  [109,'s',3,'Head kick! 6–7'],
-  [113,'s',3,'Head kick again! 9–7'],
-  [117,'s',3,'Third head kick in 8 seconds. 12–7, Costa wins the match'],
-];
-const RUN=[[0,2],[2,2],[2,5],[2,7],[3,7],[6,7],[9,7],[12,7]];
-const TECH=[['Head kick',12,'var(--red)'],['Body kick',8,'var(--red)'],['Punch',3,'var(--red)'],['Penalty points won',3,'#a7a39b']];
-const W={"M-58": {"rows": [["Milan Kovač", "CRO", 169.34], ["Bram de Vries", "NED", 163.12], ["Jakub Nowak", "POL", 156.15], ["Théo Laurent", "FRA", 136.01], ["Emre Yıldız", "TUR", 132.95], ["Jonas Keller", "GER", 97.42], ["Luca Ferraro", "ITA", 63.21], ["Tiago Costa", "POR", 59.63]], "k": {"ppm": 10.6, "r3": 36, "coded": 140, "tech": [["Body kick", 43], ["Head kick", 26], ["Punch", 12], ["Spinning", 6], ["Penalty points", 13]]}}, "M-68": {"rows": [["Marco Bellini", "ITA", 182.45], ["Bence Varga", "HUN", 173.34], ["Jakub Nowak", "POL", 165.15], ["Oskar Lindqvist", "SWE", 116.1], ["Viktor Holm", "DEN", 106.67], ["Adrien Moreau", "FRA", 82.26], ["Rafael Pereira", "POR", 64.49], ["Tiago Costa", "POR", 55.07]], "k": {"ppm": 10.9, "r3": 33, "coded": 128, "tech": [["Body kick", 44], ["Head kick", 24], ["Punch", 7], ["Spinning", 11], ["Penalty points", 14]]}}, "M-80": {"rows": [["Viktor Holm", "DEN", 181.22], ["Oskar Lindqvist", "SWE", 170.03], ["Tiago Costa", "POR", 159.44], ["Adrien Moreau", "FRA", 109.7], ["Daniel Novák", "CZE", 94.54], ["Dario Rossi", "ITA", 90.07], ["Bram de Vries", "NED", 82.67], ["Hugo Martín", "ESP", 70.15]], "k": {"ppm": 13.5, "r3": 33, "coded": 96, "tech": [["Body kick", 37], ["Head kick", 35], ["Punch", 7], ["Spinning", 8], ["Penalty points", 13]]}}, "W-49": {"rows": [["Maja Petrović", "SRB", 163.21], ["Chiara Conti", "ITA", 149.3], ["Julia Bauer", "AUT", 136.54], ["Inès Bernard", "BEL", 134.36], ["Marta Silva", "POR", 105.19], ["Katerina Nikolaou", "GRE", 95.41], ["Greta Nilsson", "SWE", 84.69], ["Mia Jensen", "DEN", 72.65]], "k": {"ppm": 10.4, "r3": 38, "coded": 140, "tech": [["Body kick", 36], ["Head kick", 30], ["Punch", 11], ["Spinning", 10], ["Penalty points", 13]]}}, "W-57": {"rows": [["Julia Bauer", "AUT", 174.26], ["Alba Torres", "ESP", 165.81], ["Zoé Lefèvre", "FRA", 134.86], ["Mia Jensen", "DEN", 127.72], ["Sofia Romano", "ITA", 91.43], ["Vera Novak", "SLO", 90.0], ["Greta Nilsson", "SWE", 81.52], ["Lina Schmidt", "GER", 57.15]], "k": {"ppm": 10.2, "r3": 37, "coded": 156, "tech": [["Body kick", 41], ["Head kick", 38], ["Punch", 7], ["Spinning", 5], ["Penalty points", 9]]}}, "W-67": {"rows": [["Anna Szabó", "HUN", 184.92], ["Elena García", "ESP", 172.03], ["Irene Papadaki", "GRE", 150.82], ["Léa Dubois", "FRA", 150.81], ["Maja Petrović", "SRB", 146.48], ["Vera Novak", "SLO", 125.99], ["Katerina Nikolaou", "GRE", 96.46], ["Nora Berg", "NOR", 64.78]], "k": {"ppm": 13.8, "r3": 46, "coded": 96, "tech": [["Body kick", 46], ["Head kick", 30], ["Punch", 8], ["Spinning", 7], ["Penalty points", 9]]}}};
-const EVENTS=['Astana Grand Prix Final','Muju Grand Prix','Paris Grand Prix','Roma Grand Prix','European Championships','Asian Championships','African Championships','President\'s Cup','Portugal Open','Spanish Open','Bosnia Open','Fujairah Open','European Clubs Championship','Arab Cup'];
-
-/* ---------- helpers ---------- */
-function count(el){
-  const to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
-  if(RM){el.textContent=(el.dataset.sep?to.toLocaleString('en-US'):to.toFixed(dec))+suf;return}
-  const t0=performance.now(),d=1400;
-  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(el.dataset.sep?Math.round(to*e).toLocaleString('en-US'):(to*e).toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0);
-}
-function bars(root){root.querySelectorAll('.bar i[data-w]').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',RM?0:i*90))}
-
-try{
-/* ---------- build static parts ---------- */
-$('marq').innerHTML=[...EVENTS,...EVENTS].map(e=>`<span>${e}</span>`).join('');
-$('tech').innerHTML=TECH.map(([t,v,c])=>`<div class="row"><span>${t}</span><div class="bar"><i data-w="${v/12*100}" style="background:${c}"></i></div><span class="n">${v}</span></div>`).join('');
-/* ---------- division dashboard ---------- */
-let cur='M-68';
-$('tabs').innerHTML=Object.keys(W).map(w=>`<button class="tab" role="tab" aria-selected="${w===cur}" data-w="${w}">${w}kg</button>`).join('');
-function drawDiv(w,animate){
-  cur=w;const d=W[w],top=d.rows[0][2];
-  $('tabs').querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.w===w));
-  $('bt').textContent='Top 8 · '+w+'kg';
-  $('lb').innerHTML=d.rows.map(([n,c,p],i)=>`<li><span class="pos">${i+1}</span><div class="who"><span class="nm">${n} <span class="cc">${c}</span></span><div class="bar"><i data-w="${p/top*100}" style="background:${i===0?'var(--red)':i===1?'var(--blue)':'#5b5f66'}"></i></div></div><span class="pts" data-to="${p}" data-dec="2">0</span></li>`).join('');
-  $('kpis').innerHTML=[[d.k.ppm,1,'','points per match'],[d.k.tech[1][1],0,'%','of points from head kicks'],[d.k.r3,0,'%','of points scored in round 3']].map(([v,dec,suf,l])=>`<div class="kpi"><b data-to="${v}" data-dec="${dec}" data-suf="${suf}">0</b><span>${l}</span></div>`).join('');
-  const mx=Math.max(...d.k.tech.map(x=>x[1]));
-  $('srows').innerHTML=d.k.tech.map(([t,v],i)=>`<div class="row"><span>${t}</span><div class="bar"><i data-w="${v/mx*100}" style="background:${['var(--red)','var(--blue)','#a7a39b','#5b5f66','#3b3f46'][i]}"></i></div><span class="n">${v}%</span></div>`).join('');
-  if(animate){[$('board'),$('kpis'),$('split')].forEach(r=>{r.querySelectorAll('[data-to]').forEach(el=>count(el));setTimeout(()=>bars(r),30)})}
-}
-$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)drawDiv(t.dataset.w,true)});
-
-/* ---------- match replay ---------- */
-const track=$('track'),sweep=$('sweep'),call=$('callout'),r3s=$('r3s'),sr=$('sr'),sb=$('sb');
-let timers=[];
-function placeDots(){
-  track.querySelectorAll('.dot').forEach(d=>d.remove());
-  R3.forEach(([s,w,p],i)=>{const d=document.createElement('span');d.className='dot '+(w==='s'?'r':'bl')+(i>=5?' big':'');d.style.left=(s/120*100)+'%';d.id='d'+i;track.appendChild(d)});
-}
-function setScore(a,b){r3s.textContent=a+' – '+b;sr.textContent=5+9+a;sb.textContent=7+4+b}
-function replay(){
-  timers.forEach(clearTimeout);timers=[];placeDots();
-  // running scores after each event (penalties included)
-  const run=RUN;
-  if(RM){R3.forEach((_,i)=>$('d'+i).classList.add('on'));setScore(12,7);sweep.style.width='100%';call.innerHTML='<b>9 points in the last 11 seconds</b> turned 3–7 into a 12–7 win.';bars($('rep'));return}
-  setScore(0,0);call.innerHTML='&nbsp;';sweep.style.transition='none';sweep.style.width='0';
-  $('rep').querySelectorAll('.bar i').forEach(b=>{b.style.transition='none';b.style.width='0'});
-  void sweep.offsetWidth;
-  $('rep').querySelectorAll('.bar i').forEach(b=>b.style.transition='');
-  const total=6000; // 120 s of fight in 6 s
-  sweep.style.transition=`width ${total}ms linear`;sweep.style.width='100%';
-  R3.forEach(([s,w,p,txt],i)=>timers.push(setTimeout(()=>{
-    $('d'+i).classList.add('on');setScore(...run[i]);
-    call.innerHTML=(i>=5?'<b>'+txt+'</b>':txt);
-  },s/120*total)));
-  timers.push(setTimeout(()=>{call.innerHTML='<b>9 points in the last 11 seconds</b> turned 3–7 into a 12–7 win.';bars($('rep'))},total+400));
-}
-$('replay').addEventListener('click',replay);
-drawDiv(cur,false);
-setScore(0,0);placeDots();
-
-hooks.replay=replay;
-}catch(e){console.error(e)}
-/* ---------- scroll reveals (first, so content always shows) ---------- */
-const hooks={};
-function reveal(el){
-  el.classList.add('in');
-  try{el.querySelectorAll('[data-to]').forEach(count);if(el.matches('[data-to]'))count(el);
-  if(el.id==='board'||el.id==='split')bars(el);
-  if(el.id==='rep'&&hooks.replay)setTimeout(hooks.replay,RM?0:500);}catch(e){}
-}
-const rvs=document.querySelectorAll('.rv,.stat');
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);reveal(e.target)}}),{threshold:0.05,rootMargin:'0px 0px -5% 0px'});
-  rvs.forEach(el=>io.observe(el));
-}else{rvs.forEach(reveal)}
-
-/* ---------- form ---------- */
-const f=$('f'),er=$('er'),dn=$('dn'),msg=$('msg'),wa=$('wa');
-const val=id=>$(id).value.trim();
-f.addEventListener('submit',e=>{
-  e.preventDefault();
-  const sv=[...f.querySelectorAll('input[name=sv]:checked')].map(x=>x.value);
-  const miss=[];
-  if(!val('nm'))miss.push('name');
-  if(!val('ct'))miss.push('country');
-  if(!sv.length)miss.push('a service');
-  if(miss.length){er.textContent='Please add your '+miss.join(', ')+'.';dn.classList.remove('on');return}
-  er.textContent='';
-  const lines=['Hi TACTIQ, I want to register for analysis.','','Name: '+val('nm'),'Country: '+val('ct')];
-  if(val('wc'))lines.push('Weight category: '+val('wc'));
-  if(val('lv'))lines.push('Level: '+val('lv'));
-  lines.push('Service: '+sv.join(', '));
-  if(val('nx'))lines.push('Next competition: '+val('nx'));
-  if(val('ig'))lines.push('Instagram: '+val('ig'));
-  if(val('vd'))lines.push('Videos:\n'+val('vd'));
-  const t=lines.join('\n');
-  msg.textContent=t;
-  wa.href='https://wa.me/201117714443?text='+encodeURIComponent(t);
-  dn.classList.add('on');
-  dn.scrollIntoView({block:'nearest'});
-});
-$('cp').addEventListener('click',async e=>{
-  try{await navigator.clipboard.writeText(msg.textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the text to copy'}
-});
-}
+(() => {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = (cb, mod) => function() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __async = (__this, __arguments, generator) => new Promise((resolve, reject) => {
+    var fulfilled = (value) => {
+      try {
+        step(generator.next(value));
+      } catch (e) {
+        reject(e);
+      }
+    }, rejected = (value) => {
+      try {
+        step(generator.throw(value));
+      } catch (e) {
+        reject(e);
+      }
+    }, step = (x) => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
+    step((generator = generator.apply(__this, __arguments)).next());
+  });
+  var require_main = __commonJS({
+    "../../../../tmp/main.js"(exports) {
+      {
+        let count2 = function(el) {
+          const to = +el.dataset.to, dec = +(el.dataset.dec || 0), suf = el.dataset.suf || "";
+          if (RM) {
+            el.textContent = (el.dataset.sep ? to.toLocaleString("en-US") : to.toFixed(dec)) + suf;
+            return;
+          }
+          const t0 = performance.now(), d = 1400;
+          (function f2(t) {
+            const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+            el.textContent = (el.dataset.sep ? Math.round(to * e).toLocaleString("en-US") : (to * e).toFixed(dec)) + suf, k < 1 && requestAnimationFrame(f2);
+          })(t0);
+        }, bars2 = function(root) {
+          root.querySelectorAll(".bar i[data-w]").forEach((b, i) => {
+            RM || (b.style.transition = "none", b.style.width = "0", b.offsetWidth, b.style.transition = "", setTimeout(() => b.style.width = b.dataset.w + "%", 30 + i * 90));
+          });
+        }, reveal2 = function(el) {
+          el.classList.add("in");
+          try {
+            el.querySelectorAll("[data-to]").forEach(count2), el.matches("[data-to]") && count2(el), (el.id === "board" || el.id === "split") && bars2(el), el.id === "rep" && hooks.replay && setTimeout(hooks.replay, RM ? 0 : 500);
+          } catch (e) {
+          }
+        };
+        var count = count2, bars = bars2, reveal = reveal2;
+        const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, $ = (id) => document.getElementById(id), R3 = [
+          // [seconds, who, points, label]  who: s = Costa, p = Keller
+          [24, "p", 2, "Keller body kick"],
+          [47, "s", 2, "Costa answers with a body kick"],
+          [66, "p", 3, "Keller head kick"],
+          [88, "p", 2, "Keller body kick. Costa trails 2\u20137"],
+          [101, "s", 1, "Costa punch. 3\u20137 with 19 seconds left"],
+          [109, "s", 3, "Head kick! 6\u20137"],
+          [113, "s", 3, "Head kick again! 9\u20137"],
+          [117, "s", 3, "Third head kick in 8 seconds. 12\u20137, Costa wins the match"]
+        ], RUN = [[0, 2], [2, 2], [2, 5], [2, 7], [3, 7], [6, 7], [9, 7], [12, 7]], TECH = [["Head kick", 12, "var(--red)"], ["Body kick", 8, "var(--red)"], ["Punch", 3, "var(--red)"], ["Penalty points won", 3, "#a7a39b"]], W = { "M-58": { rows: [["Milan Kova\u010D", "CRO", 169.34], ["Bram de Vries", "NED", 163.12], ["Jakub Nowak", "POL", 156.15], ["Th\xE9o Laurent", "FRA", 136.01], ["Emre Y\u0131ld\u0131z", "TUR", 132.95], ["Jonas Keller", "GER", 97.42], ["Luca Ferraro", "ITA", 63.21], ["Tiago Costa", "POR", 59.63]], k: { ppm: 10.6, r3: 36, coded: 140, tech: [["Body kick", 43], ["Head kick", 26], ["Punch", 12], ["Spinning", 6], ["Penalty points", 13]] } }, "M-68": { rows: [["Marco Bellini", "ITA", 182.45], ["Bence Varga", "HUN", 173.34], ["Jakub Nowak", "POL", 165.15], ["Oskar Lindqvist", "SWE", 116.1], ["Viktor Holm", "DEN", 106.67], ["Adrien Moreau", "FRA", 82.26], ["Rafael Pereira", "POR", 64.49], ["Tiago Costa", "POR", 55.07]], k: { ppm: 10.9, r3: 33, coded: 128, tech: [["Body kick", 44], ["Head kick", 24], ["Punch", 7], ["Spinning", 11], ["Penalty points", 14]] } }, "M-80": { rows: [["Viktor Holm", "DEN", 181.22], ["Oskar Lindqvist", "SWE", 170.03], ["Tiago Costa", "POR", 159.44], ["Adrien Moreau", "FRA", 109.7], ["Daniel Nov\xE1k", "CZE", 94.54], ["Dario Rossi", "ITA", 90.07], ["Bram de Vries", "NED", 82.67], ["Hugo Mart\xEDn", "ESP", 70.15]], k: { ppm: 13.5, r3: 33, coded: 96, tech: [["Body kick", 37], ["Head kick", 35], ["Punch", 7], ["Spinning", 8], ["Penalty points", 13]] } }, "W-49": { rows: [["Maja Petrovi\u0107", "SRB", 163.21], ["Chiara Conti", "ITA", 149.3], ["Julia Bauer", "AUT", 136.54], ["In\xE8s Bernard", "BEL", 134.36], ["Marta Silva", "POR", 105.19], ["Katerina Nikolaou", "GRE", 95.41], ["Greta Nilsson", "SWE", 84.69], ["Mia Jensen", "DEN", 72.65]], k: { ppm: 10.4, r3: 38, coded: 140, tech: [["Body kick", 36], ["Head kick", 30], ["Punch", 11], ["Spinning", 10], ["Penalty points", 13]] } }, "W-57": { rows: [["Julia Bauer", "AUT", 174.26], ["Alba Torres", "ESP", 165.81], ["Zo\xE9 Lef\xE8vre", "FRA", 134.86], ["Mia Jensen", "DEN", 127.72], ["Sofia Romano", "ITA", 91.43], ["Vera Novak", "SLO", 90], ["Greta Nilsson", "SWE", 81.52], ["Lina Schmidt", "GER", 57.15]], k: { ppm: 10.2, r3: 37, coded: 156, tech: [["Body kick", 41], ["Head kick", 38], ["Punch", 7], ["Spinning", 5], ["Penalty points", 9]] } }, "W-67": { rows: [["Anna Szab\xF3", "HUN", 184.92], ["Elena Garc\xEDa", "ESP", 172.03], ["Irene Papadaki", "GRE", 150.82], ["L\xE9a Dubois", "FRA", 150.81], ["Maja Petrovi\u0107", "SRB", 146.48], ["Vera Novak", "SLO", 125.99], ["Katerina Nikolaou", "GRE", 96.46], ["Nora Berg", "NOR", 64.78]], k: { ppm: 13.8, r3: 46, coded: 96, tech: [["Body kick", 46], ["Head kick", 30], ["Punch", 8], ["Spinning", 7], ["Penalty points", 9]] } } }, EVENTS = ["Astana Grand Prix Final", "Muju Grand Prix", "Paris Grand Prix", "Roma Grand Prix", "European Championships", "Asian Championships", "African Championships", "President's Cup", "Portugal Open", "Spanish Open", "Bosnia Open", "Fujairah Open", "European Clubs Championship", "Arab Cup"];
+        try {
+          let drawDiv2 = function(w, animate) {
+            cur = w;
+            const d = W[w], top = d.rows[0][2];
+            $("tabs").querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.w === w)), $("bt").textContent = "Top 8 \xB7 " + w + "kg", $("lb").innerHTML = d.rows.map(([n, c, p], i) => '<li><span class="pos">'.concat(i + 1, '</span><div class="who"><span class="nm">').concat(n, ' <span class="cc">').concat(c, '</span></span><div class="bar"><i data-w="').concat(p / top * 100, '" style="width:').concat(p / top * 100, "%;background:").concat(i === 0 ? "var(--red)" : i === 1 ? "var(--blue)" : "#5b5f66", '"></i></div></div><span class="pts" data-to="').concat(p, '" data-dec="2">').concat(p.toFixed(2), "</span></li>")).join(""), $("kpis").innerHTML = [[d.k.ppm, 1, "", "points per match"], [d.k.tech[1][1], 0, "%", "of points from head kicks"], [d.k.r3, 0, "%", "of points scored in round 3"]].map(([v, dec, suf, l]) => '<div class="kpi"><b data-to="'.concat(v, '" data-dec="').concat(dec, '" data-suf="').concat(suf, '">').concat(v.toFixed(dec) + suf, "</b><span>").concat(l, "</span></div>")).join("");
+            const mx = Math.max(...d.k.tech.map((x) => x[1]));
+            $("srows").innerHTML = d.k.tech.map(([t, v], i) => '<div class="row"><span>'.concat(t, '</span><div class="bar"><i data-w="').concat(v / mx * 100, '" style="width:').concat(v / mx * 100, "%;background:").concat(["var(--red)", "var(--blue)", "#a7a39b", "#5b5f66", "#3b3f46"][i], '"></i></div><span class="n">').concat(v, "%</span></div>")).join(""), animate && [$("board"), $("kpis"), $("split")].forEach((r) => {
+              r.querySelectorAll("[data-to]").forEach((el) => count2(el)), setTimeout(() => bars2(r), 30);
+            });
+          }, placeDots2 = function() {
+            track.querySelectorAll(".dot").forEach((d) => d.remove()), R3.forEach(([s, w, p], i) => {
+              const d = document.createElement("span");
+              d.className = "dot " + (w === "s" ? "r" : "bl") + (i >= 5 ? " big" : ""), d.style.left = s / 120 * 100 + "%", d.id = "d" + i, track.appendChild(d);
+            });
+          }, setScore2 = function(a, b) {
+            r3s.textContent = a + " \u2013 " + b, sr.textContent = 14 + a, sb.textContent = 11 + b;
+          }, replay2 = function() {
+            timers.forEach(clearTimeout), timers = [], placeDots2();
+            const run = RUN;
+            if (RM) {
+              R3.forEach((_, i) => $("d" + i).classList.add("on")), setScore2(12, 7), sweep.style.width = "100%", call.innerHTML = "<b>9 points in the last 11 seconds</b> turned 3\u20137 into a 12\u20137 win.", bars2($("rep"));
+              return;
+            }
+            setScore2(0, 0), call.innerHTML = "&nbsp;", sweep.style.transition = "none", sweep.style.width = "0", $("rep").querySelectorAll(".bar i").forEach((b) => {
+              b.style.transition = "none", b.style.width = "0";
+            }), sweep.offsetWidth, $("rep").querySelectorAll(".bar i").forEach((b) => b.style.transition = "");
+            const total = 6e3;
+            sweep.style.transition = "width ".concat(total, "ms linear"), sweep.style.width = "100%", R3.forEach(([s, w, p, txt], i) => timers.push(setTimeout(() => {
+              $("d" + i).classList.add("on"), setScore2(...run[i]), call.innerHTML = i >= 5 ? "<b>" + txt + "</b>" : txt;
+            }, s / 120 * total))), timers.push(setTimeout(() => {
+              call.innerHTML = "<b>9 points in the last 11 seconds</b> turned 3\u20137 into a 12\u20137 win.", bars2($("rep"));
+            }, total + 400));
+          };
+          var drawDiv = drawDiv2, placeDots = placeDots2, setScore = setScore2, replay = replay2;
+          let cur = "M-68";
+          $("tabs").children.length || ($("tabs").innerHTML = Object.keys(W).map((w) => '<button class="tab" role="tab" aria-selected="'.concat(w === cur, '" data-w="').concat(w, '">').concat(w, "kg</button>")).join("")), $("tabs").addEventListener("click", (e) => {
+            const t = e.target.closest(".tab");
+            t && drawDiv2(t.dataset.w, !0);
+          });
+          const track = $("track"), sweep = $("sweep"), call = $("callout"), r3s = $("r3s"), sr = $("sr"), sb = $("sb");
+          let timers = [];
+          $("replay").addEventListener("click", replay2), drawDiv2(cur, !1), placeDots2(), R3.forEach((_, i) => $("d" + i).classList.add("on")), sweep.style.width = "100%", hooks.replay = replay2;
+        } catch (e) {
+          console.error(e);
+        }
+        const hooks = {}, rvs = document.querySelectorAll(".rv,.stat");
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((es) => es.forEach((e) => {
+            e.isIntersecting && (io.unobserve(e.target), reveal2(e.target));
+          }), { threshold: 0.05, rootMargin: "0px 0px -5% 0px" });
+          rvs.forEach((el) => io.observe(el));
+        } else
+          rvs.forEach(reveal2);
+        const f = $("f"), er = $("er"), dn = $("dn"), msg = $("msg"), wa = $("wa"), val = (id) => $(id).value.trim();
+        f.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const sv = [...f.querySelectorAll("input[name=sv]:checked")].map((x) => x.value), miss = [];
+          if (val("nm") || miss.push("name"), val("ct") || miss.push("country"), sv.length || miss.push("a service"), miss.length) {
+            er.textContent = "Please add your " + miss.join(", ") + ".", dn.classList.remove("on");
+            return;
+          }
+          er.textContent = "";
+          const lines = ["Hi TACTIQ, I want to register for analysis.", "", "Name: " + val("nm"), "Country: " + val("ct")];
+          val("wc") && lines.push("Weight category: " + val("wc")), val("lv") && lines.push("Level: " + val("lv")), lines.push("Service: " + sv.join(", ")), val("nx") && lines.push("Next competition: " + val("nx")), val("ig") && lines.push("Instagram: " + val("ig")), val("vd") && lines.push("Videos:\n" + val("vd"));
+          const t = lines.join("\n");
+          msg.textContent = t, wa.href = "https://wa.me/201117714443?text=" + encodeURIComponent(t), dn.classList.add("on"), dn.scrollIntoView({ block: "nearest" });
+        }), $("cp").addEventListener("click", (e) => __async(exports, null, function* () {
+          try {
+            yield navigator.clipboard.writeText(msg.textContent), e.target.textContent = "Copied";
+          } catch (_) {
+            e.target.textContent = "Select the text to copy";
+          }
+        }));
+      }
+    }
+  });
+  require_main();
+})();
 </script>
 </body>
 </html>
