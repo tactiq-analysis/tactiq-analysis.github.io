@@ -58,6 +58,9 @@ header .btn{min-height:44px;padding:8px 18px}
 
 .hero{padding:0;position:relative;overflow:hidden;min-height:min(780px,calc(100svh - 64px));display:grid;align-items:center;background:#07080b}
 .hero figure{margin:0;position:absolute;inset:0 0 0 auto;width:min(76%,1500px)}
+/* a photo shows only when it is complete and sharp, never line by line */
+.ph img{opacity:0;transition:opacity .25s}.ph img.ok{opacity:1}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
 .hero figure img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
 .hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080b 0,rgba(7,8,11,.72) 16%,rgba(7,8,11,0) 40%)}
 .hero>div{position:relative;z-index:1;width:min(600px,48vw);margin-left:max(5vw,calc((100vw - 1240px)/2));padding:56px 0}
@@ -198,9 +201,10 @@ details[open] summary::after{content:"\2212"}
 details p{padding:0 40px 22px 0;color:var(--mute);max-width:40em}
 @media(max-width:760px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
 
-footer{position:relative;background:#07080b url(img/arena-1800.webp) max(26vw,330px) 45%/auto 118% no-repeat;color:var(--bone);padding:clamp(80px,13vw,180px) var(--pad) 40px}
+footer{position:relative;background:#07080b none max(26vw,330px) 45%/auto 118% no-repeat;color:var(--bone);padding:clamp(80px,13vw,180px) var(--pad) 40px}
 footer .wrap{position:relative;display:grid;gap:26px;justify-items:start}
 footer::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080b max(26vw,330px),rgba(7,8,11,0) 62%)}
+.rest footer{background-image:url(img/arena-1800.webp);background-image:image-set(url(img/arena-1800.avif) type("image/avif"),url(img/arena-1800.webp) type("image/webp"))}
 @media(max-width:860px){footer{background-size:auto 340px;background-position:52% 0;padding-top:300px}footer::before{background:linear-gradient(180deg,rgba(7,8,11,0) 120px,#07080b 330px)}}
 footer img{width:min(330px,72vw)}
 footer .c{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:18px;font-weight:600}
@@ -212,6 +216,7 @@ footer .note{margin-top:24px}
 @media(max-width:760px){.stick.on{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<noscript><style>.ph img{opacity:1}</style></noscript>
 </head>
 <body>
 <header>
@@ -227,7 +232,7 @@ footer .note{margin-top:24px}
     <div class="acts"><a class="btn" href="#start">Get your analysis</a><a class="btn ghost" href="#report">See a sample report</a></div>
     <p class="trust">We work with athletes and coaches in 15 countries, including world and Olympic champions and national teams.</p>
   </div>
-  <figure><img src="img/hero-2000.webp" srcset="img/hero-900.webp 900w, img/hero-2000.webp 2000w" sizes="(max-width:860px) 130vw, 76vw" width="2000" height="1333" fetchpriority="high" alt="A fighter in red lands a kick to the head at the World Taekwondo World Cup Team Championships Final in Wuxi"></figure>
+  <figure class="ph"><picture><source type="image/avif" srcset="img/hero-900.avif 900w, img/hero-1400.avif 1400w, img/hero-2000.avif 2000w" sizes="(max-width:860px) 105vw, 76vw"><img src="img/hero-2000.webp" srcset="img/hero-900.webp 900w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" sizes="(max-width:860px) 105vw, 76vw" width="2000" height="1333" fetchpriority="high" onload="this.classList.add('ok')" alt="A fighter in red lands a kick to the head at the World Taekwondo World Cup Team Championships Final in Wuxi"></picture></figure>
 </section>
 
 <section id="guess"><div class="wrap">
@@ -267,7 +272,7 @@ footer .note{margin-top:24px}
 </div></section>
 
 <section class="how dark" id="how">
-  <figure><img loading="lazy" src="img/how-900.webp" srcset="img/how-900.webp 900w, img/how-1500.webp 1500w" sizes="(max-width:860px) 100vw, 60vw" width="1500" height="1333" alt="A fighter in red kicks over the head of a fighter in blue while the referee watches"></figure>
+  <figure class="ph"><picture><source type="image/avif" data-srcset="img/how-900.avif 900w, img/how-1500.avif 1500w" sizes="(max-width:860px) 100vw, 60vw"><img data-src="img/how-900.webp" data-srcset="img/how-900.webp 900w, img/how-1500.webp 1500w" sizes="(max-width:860px) 100vw, 60vw" width="1500" height="1333" onload="this.classList.add('ok')" alt="A fighter in red kicks over the head of a fighter in blue while the referee watches"></picture></figure>
   <div>
     <h2>We are your team</h2>
     <ol>
@@ -367,9 +372,17 @@ const pages = [
  [[26,'When they are strong, when they fade'],[27,'How they stand'],[28,'Where they give points away']]
 ];
 const shelf = $('shelf');
+/* The top photo loads first and alone. Everything else follows right after it, before you scroll there. */
+let rest = false;
+const loadRest = () => { if (rest) return; rest = true; document.documentElement.classList.add('rest');
+  document.querySelectorAll('[data-srcset]').forEach(i => { i.srcset = i.dataset.srcset; if (i.dataset.src) i.src = i.dataset.src; });
+  document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager');
+  addEventListener('load', () => setTimeout(() => pages[1].forEach(([p]) => { new Image().src = `img/p${p}-${devicePixelRatio > 1 ? 1600 : 800}.webp`; }), 800)); };
+const top1 = document.querySelector('.hero img');
+if (top1.complete) setTimeout(loadRest); else { top1.addEventListener('load', loadRest); top1.addEventListener('error', loadRest); setTimeout(loadRest, 4000); }
 const tab = n => {
   [0,1].forEach(i => { $('t'+i).setAttribute('aria-selected', i === n); $('t'+i).tabIndex = i === n ? 0 : -1; });
-  shelf.innerHTML = pages[n].map(([p,t]) => `<button type="button" data-p="${p}"><img loading="lazy" decoding="async" src="img/p${p}-800.webp" srcset="img/p${p}-800.webp 800w, img/p${p}-1600.webp 1600w" sizes="(max-width:880px) 86vw, 760px" width="1600" height="900" alt="Sample report page: ${t}"><span>${t}</span></button>`).join('');
+  shelf.innerHTML = pages[n].map(([p,t]) => `<button type="button" data-p="${p}"><img decoding="async" ${rest ? '' : 'data-'}src="img/p${p}-800.webp" ${rest ? '' : 'data-'}srcset="img/p${p}-800.webp 800w, img/p${p}-1600.webp 1600w" sizes="(max-width:880px) 86vw, 760px" width="1600" height="900" alt="Sample report page: ${t}"><span>${t}</span></button>`).join('');
   shelf.scrollLeft = 0;
 };
 tab(0);
