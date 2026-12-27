@@ -215,13 +215,22 @@ footer .note{margin-top:24px}
 .stick .btn{width:100%}
 @media(max-width:760px){.stick.on{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Awards band */
+.aw{position:relative;overflow:hidden;background:#07080b;color:var(--bone)}
+.aw .wrap{position:relative;z-index:1}
+.aw h2{max-width:11em}
+.aw p{font-size:19px;color:#dedad0;margin:18px 0 28px;max-width:30em}
+.aw b{color:#E0B065;font-weight:600}
+.aw .cup{position:absolute;right:0;top:34px;width:min(26vw,330px);height:auto}
+@media(max-width:760px){.aw{padding-top:214px}.aw .cup{top:18px;width:190px}.aw::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07080b 58%,rgba(7,8,11,0) 82%)}}
 </style>
 <noscript><style>.ph img{opacity:1}</style></noscript>
 </head>
 <body>
 <header>
   <a href="#top" aria-label="TACTIQ, back to top"><img src="img/logo.svg" width="150" height="36" alt="TACTIQ"></a>
-  <nav aria-label="Main"><a href="#report">Sample report</a><a href="#how">How it works</a><a href="#faq">Questions</a><a class="btn" href="#start">Get your analysis</a></nav>
+  <nav aria-label="Main"><a href="#report">Sample report</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="awards/">Awards 2026</a><a class="btn" href="#start">Get your analysis</a></nav>
 </header>
 
 <main id="top">
@@ -257,6 +266,12 @@ footer .note{margin-top:24px}
   <div class="pick" role="tablist" aria-label="Which matches"><button role="tab" id="t0" aria-selected="true" aria-controls="shelf">Your matches</button><button role="tab" id="t1" aria-selected="false" aria-controls="shelf">Your opponent's</button></div>
   <div class="shelf" id="shelf" role="tabpanel" tabindex="0" aria-label="Report pages"></div>
   <div class="arrows"><button type="button" id="prev" aria-label="Previous page">&#8592;</button><button type="button" id="next" aria-label="Next page">&#8594;</button><span class="note">Tap a page to read it. Sample data, invented athletes.</span></div>
+</div></section>
+
+<section class="aw" id="awards"><img class="cup" data-src="img/trophy.webp" data-srcset="img/trophy.webp 600w" width="600" height="1112" alt=""><div class="wrap">
+  <h2>10 winners.<br>How many can you pick?</h2>
+  <p>TACTIQ Awards 2026. <b>13,330 votes</b> from <b>86 countries</b>. Pick the best male and female of every continent, then see who won and why.</p>
+  <a class="btn" href="awards/">Start picking</a>
 </div></section>
 
 <section class="kick" id="weight"><div class="wrap">

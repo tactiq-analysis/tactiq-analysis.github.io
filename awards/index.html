@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TACTIQ Awards 2026: the 10 winners</title>
+<meta name="claude:search" content="TACTIQ Awards 2026 page. Visitors try to pick the best male and best female taekwondo player of each continent, then see who won and why, and all 10 winners.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="13,330 votes from 86 countries. See the best male and best female taekwondo player of every continent in 2026, and try to pick all 10.">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TACTIQ">
+<meta property="og:title" content="10 winners. How many can you pick?">
+<meta property="og:description" content="TACTIQ Awards 2026. 13,330 votes from 86 countries.">
+<meta property="og:image" content="https://tactiq-analysis.github.io/awards/og.jpg">
+<meta property="og:url" content="https://tactiq-analysis.github.io/awards/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="../font/oswald.woff2" crossorigin>
+<style>
+@font-face{font-family:Oswald;src:url(../font/oswald.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:Inter;src:url(../font/inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../font/inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--ink:#0E0F11;--bone:#F2EFE8;--red:#E3342F;--gold:#E0B065;--mute:#b9b5ab;--line:#2c2e33;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,100px);line-height:1}
+h2{font-size:clamp(34px,4.6vw,60px)}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto}
+section{padding:clamp(48px,7vw,100px) var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border:2px solid transparent;border-radius:4px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;transition:background .15s}
+.btn:hover{background:#c72a26}
+.ghost{background:none;border-color:currentColor;color:var(--bone)}
+.ghost:hover{background:rgba(242,239,232,.12)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.fl{display:inline-block;width:28px;height:21px;flex:none;background:url(img/flags.webp) 0 0/28px 378px}
+
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--pad);background:var(--ink)}
+header img{width:150px;height:36px}
+header nav{display:flex;align-items:center;gap:26px;font-size:16px}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .btn{min-height:44px;padding:8px 18px}
+@media(max-width:760px){header nav a:not(.btn){display:none}}
+
+.hero{position:relative;overflow:hidden;background:#07080b;display:grid;align-items:center;min-height:min(720px,calc(100svh - 64px))}
+.hero .wrap{width:100%;margin:0 auto}
+.hero .in{position:relative;z-index:1;max-width:680px}
+.hero p{font-size:clamp(18px,1.6vw,22px);color:#dedad0;margin:22px 0 32px;max-width:25em}
+.hero b{color:var(--gold);font-weight:600}
+.hero .cup{position:absolute;right:0;top:36px;width:min(33vw,430px);height:auto;max-width:none}
+@media(max-width:860px){.hero{align-items:end;min-height:min(680px,calc(100svh - 64px));padding-bottom:36px}.hero .cup{width:52vw;max-width:230px;top:18px}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07080b 46%,rgba(7,8,11,0) 74%)}.hero p{margin:14px 0 22px}}
+
+/* the pick */
+#play{padding-top:34px;min-height:min(780px,calc(100svh - 64px))}#play:has(#end:not([hidden])){min-height:0}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:26px}
+.bar i{height:6px;border-radius:3px;background:var(--line)}
+.bar i.now{background:var(--bone)}.bar i.y{background:var(--gold)}.bar i.n{background:var(--red)}
+#q em{font-style:normal;color:var(--gold)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);margin-top:28px;max-width:900px}
+.three button{border:0;padding:0;background:#17181b;border-radius:6px;overflow:hidden;text-align:left;box-shadow:0 0 0 2px var(--line);transition:box-shadow .15s,transform .15s}
+.three button:hover{box-shadow:0 0 0 3px var(--gold);transform:translateY(-4px)}
+.three img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.nm{display:block;padding:12px clamp(8px,1.2vw,16px) 16px;font:300 clamp(17px,2.1vw,26px)/1.12 Oswald,sans-serif}
+.nm b{display:block;font-weight:600}
+.nm small{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:400 14px/1.3 Inter,sans-serif;color:var(--mute);margin-top:10px}
+
+.win{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:28px}
+.win figure{margin:0;border-radius:6px;overflow:hidden;background:#17181b;box-shadow:0 0 0 2px var(--gold)}
+.win figure img{width:100%;aspect-ratio:14/13;object-fit:cover;object-position:50% 0}
+.win h3{font-size:clamp(34px,4.4vw,58px)}
+.win h3 span{font-weight:300}
+.who{display:flex;align-items:center;gap:10px;margin:12px 0 22px;color:var(--mute)}
+.why{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:15px}
+.why li{display:grid;grid-template-columns:1fr auto;gap:7px 16px;align-items:center}
+.why span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.why strong{font:600 22px/1 Oswald,sans-serif}.why strong small{font-weight:300;font-size:15px;color:var(--mute)}
+.why u{grid-column:1/-1;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.why u i{display:block;height:100%;width:calc(var(--w)*1%);border-radius:4px;background:var(--gold);animation:g .6s ease-out}
+@keyframes g{from{width:0}}
+.md{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:600 15px/1 Oswald,sans-serif;color:#1c1408;background:#e6b84f}
+.md.s{background:#c9ccd1}.md.b{background:#c07f4a}
+.md+em{font-style:normal;margin-right:6px}
+@media(max-width:860px){#play{padding-top:20px;padding-bottom:28px}.bar{margin-bottom:16px}.win{grid-template-columns:minmax(0,1fr);margin-top:12px;gap:14px}.win figure img{aspect-ratio:16/11}.who{margin:6px 0 14px}.why{gap:11px;margin-bottom:18px}.win .btn{width:100%}}
+
+.score{font:600 clamp(110px,20vw,220px)/.95 Oswald,sans-serif;color:var(--gold)}
+.score small{font-size:.36em;font-weight:300;color:var(--bone)}
+#end p{font-size:20px;color:#dedad0;margin:10px 0 28px;max-width:30em}
+
+/* all winners */
+.cont{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px);padding:28px 0;border-top:1px solid var(--line);align-items:start}
+.cont h3{font-size:clamp(28px,3vw,40px);color:var(--gold)}
+
+.cont img{width:100%;aspect-ratio:14/13;object-fit:cover;object-position:50% 0;border-radius:6px}
+
+.cont .nm{padding:12px 0 0}
+@media(max-width:760px){.cont{grid-template-columns:repeat(2,minmax(0,1fr))}.cont h3{grid-column:1/-1}}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:10px}
+summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:19px}
+details p{padding:0 0 22px;color:var(--mute);max-width:44em}
+
+.you{background:var(--red);color:#fff}
+.you p{font-size:20px;margin:16px 0 28px;max-width:30em}
+.you .btn{background:var(--ink)}.you .btn:hover{background:#000}
+.next p{margin:16px 0 26px;color:var(--mute);font-size:19px;max-width:32em}
+.tag{display:inline-block;background:var(--gold);color:#1c1408;font-weight:600;font-size:15px;padding:5px 12px;border-radius:4px;margin-bottom:18px}
+footer{background:#07080b;padding:52px var(--pad) 40px}
+footer .c{display:flex;flex-wrap:wrap;gap:8px 32px;font-weight:600;font-size:18px}
+footer .c a{padding:8px 0;text-underline-offset:5px}
+footer .note{font-size:14px;color:#a5a197;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../" aria-label="TACTIQ home"><img src="../img/logo.svg" width="150" height="36" alt="TACTIQ"></a>
+  <nav aria-label="Main"><a href="../#report">Sample report</a><a href="../#how">How it works</a><a class="btn" href="../#start">Get your analysis</a></nav>
+</header>
+<main>
+<section class="hero">
+  <img class="cup" src="../img/trophy.webp" width="600" height="1112" alt="">
+  <div class="wrap"><div class="in">
+    <h1>10 winners. How many can you pick?</h1>
+    <p>TACTIQ Awards 2026. <b>13,330 votes</b> from <b>86 countries</b>, and no fan picked all 10.</p>
+    <div class="acts"><a class="btn" href="#play">Start picking</a><button type="button" class="btn ghost" id="skip">Show me the winners</button></div>
+  </div></div>
+</section>
+
+<section id="play"><div class="wrap">
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div id="ask"><h2 id="q" tabindex="-1"></h2><div class="three" id="three"></div></div>
+  <div id="ans" hidden><h2 id="ah" tabindex="-1"></h2><div id="aw"></div></div>
+  <div id="end" hidden><h2 tabindex="-1" id="eh">You picked</h2><div class="score" id="sc"></div><p id="et"></p>
+    <div class="acts"><button type="button" class="btn" id="share">Challenge a friend</button><button type="button" class="btn ghost" id="again">Play again</button></div></div>
+</div></section>
+
+<section id="winners" hidden><div class="wrap">
+  <h2 id="wh" tabindex="-1" style="margin-bottom:30px">The best of 2026</h2>
+  <div id="all"></div>
+  <details><summary>How the winners were chosen</summary><p>100 points for each nominee: 2026 results 30, Olympic ranking 20, win rate 20, fan vote 30. For results and ranking, the best of the three nominees gets full points. Senior World Taekwondo events in 2026. Olympic ranking of December 2026.</p></details>
+</div></section>
+
+<section class="you"><div class="wrap">
+  <h2>What do your 2026 numbers say?</h2>
+  <p>Our analysts go through your matches and show you where you win and lose your points.</p>
+  <a class="btn" href="../#start">Get your analysis</a>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <div class="c"><a href="https://wa.me/201099464949" target="_blank" rel="noopener">WhatsApp +20 10 99464949</a><a href="https://www.instagram.com/_tactiq/" target="_blank" rel="noopener">Instagram @_tactiq</a></div>
+  <p class="note">Photos: World Taekwondo. The nominees are not presented as TACTIQ clients.</p>
+</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const D = [{"c":"Africa","s":"M","n":[["Seif","Eissa","EGY","+80","seif-eissa"],["Nouridine","Issaka Garba","NIG","-58","nouridine-issaka-garba"],["Haitam","Zarhouti","MAR","-80","haitam-zarhouti"]],"w":0,"m":[3,2,1],"r":1,"f":[20,24],"v":[1,42],"p":[30.0,20.0,16.7,12.6],"t":79.3},{"c":"Africa","s":"W","n":[["Amina","Dehhaoui","MAR","-57","amina-dehhaoui"],["Kimi Laurene","Ossin","CIV","+67","kimi-laurene-ossin"],["Farah","Touzani","MAR","-49","farah-touzani"]],"w":2,"m":[5,2,2],"r":13,"f":[28,36],"v":[1,43],"p":[30.0,18.0,15.6,12.8],"t":76.4},{"c":"Oceania","s":"M","n":[["Xavier","Nikolovski","AUS","-68","xavier-nikolovski"],["Aiden","Stilley","AUS","+80","aiden-stilley"],["Matthew","Summerfield","AUS","-68","matthew-summerfield"]],"w":0,"m":[1,1,2],"r":22,"f":[14,22],"v":[1,38],"p":[26.1,20.0,12.7,11.5],"t":70.3},{"c":"Oceania","s":"W","n":[["Gabriella","Blewitt","AUS","-57","gabriella-blewitt"],["Juliet","Lahood","AUS","-49","juliet-lahood"],["Reba","Stewart","AUS","+67","reba-stewart"]],"w":0,"m":[4,1,2],"r":13,"f":[23,32],"v":[1,59],"p":[30.0,20.0,14.4,17.6],"t":82.0},{"c":"Pan America","s":"M","n":[["Henrique","Marques","BRA","-80","henrique-marques"],["Cj","Nickolas","USA","-80","cj-nickolas"],["Victor","Rodrigues","USA","-80","victor-rodrigues"]],"w":0,"m":[5,1,3],"r":1,"f":[25,30],"v":[2,40],"p":[30.0,20.0,16.7,11.9],"t":78.6},{"c":"Pan America","s":"W","n":[["Faith","Dillon","USA","-57","faith-dillon"],["Mell","Mina","ECU","-67","mell-mina"],["Maria Clara","Pacheco","BRA","-57","maria-clara-pacheco"]],"w":2,"m":[8,0,0],"r":1,"f":[30,30],"v":[1,75],"p":[30.0,20.0,20.0,22.5],"t":92.5},{"c":"Asia","s":"M","n":[["Jinho","Mun","KOR","-68","jinho-mun"],["Abolfazl","Zandi","IRI","-58","abolfazl-zandi"],["Radin","Zeinali","IRI","-80","radin-zeinali"]],"w":1,"m":[6,0,0],"r":1,"f":[25,27],"v":[1,55],"p":[30.0,20.0,18.5,16.4],"t":84.9},{"c":"Asia","s":"W","n":[["Fadia","Khirfan","JOR","-57","fadia-khirfan"],["Hyang-Gi","Kim","KOR","-49","hyang-gi-kim"],["Jingyue","Ma","CHN","-49","jingyue-ma"]],"w":0,"m":[6,4,0],"r":2,"f":[36,47],"v":[1,54],"p":[26.6,16.0,15.3,16.3],"t":74.2},{"c":"Europe","s":"M","n":[["Caden","Cunningham","GBR","+80","caden-cunningham"],["Vito","Dell'Aquila","ITA","-58","vito-dell-aquila"],["Adrián","Vicente","ESP","-68","adrian-vicente"]],"w":0,"m":[3,3,1],"r":2,"f":[26,32],"v":[1,40],"p":[30.0,19.5,16.2,12.0],"t":77.7},{"c":"Europe","s":"W","n":[["Sarah","Chaâri","BEL","+67","sarah-chaari"],["Anastasiia","Kosmycheva","RUS","+67","anastasiia-kosmycheva"],["Viviana","Márton","HUN","-67","viviana-marton"]],"w":2,"m":[8,0,0],"r":1,"f":[36,39],"v":[3,26],"p":[30.0,20.0,18.5,7.7],"t":76.2}], CN = {"JOR": "Jordan", "NIG": "Niger", "USA": "United States", "MAR": "Morocco", "GBR": "Great Britain", "ITA": "Italy", "AUS": "Australia", "KOR": "Korea", "BRA": "Brazil", "IRI": "Iran", "ESP": "Spain", "HUN": "Hungary", "CHN": "China", "CIV": "Côte d'Ivoire", "RUS": "Russia", "EGY": "Egypt", "BEL": "Belgium", "ECU": "Ecuador"}, FL = 'EGY MAR NIG CIV IRI KOR JOR CHN GBR HUN BRA AUS ESP ITA BEL USA RUS ECU'.split(' ');
+const flag = c => `<i class="fl" style="background-position:0 -${FL.indexOf(c) * 21}px"></i>`;
+const kg = w => w.replace('-', '\u2212') + ' kg';
+const cont = c => c;
+const ord = n => ['1st','2nd','3rd'][n-1];
+const src = (k, w) => `img/${k}${w ? '-w' : ''}.webp`;
+const name = x => `${x[0]} ${x[1]}`;
+let i = 0, picks = [];
+
+const card = r => { const x = r.n[r.w], md = ['','s','b'];
+  const rows = [
+    [r.m.map((n,j) => n ? `<b class="md ${md[j]}" aria-hidden="true">${j+1}</b><em aria-label="${n} ${['gold','silver','bronze'][j]}">×${n}</em>` : '').join(''), r.p[0], 30],
+    [`No.${r.r} in the Olympic ranking`, r.p[1], 20],
+    [`Won ${r.f[0]} of ${r.f[1]} fights`, r.p[2], 20],
+    [`${ord(r.v[0])} in the fan vote, ${r.v[1]}%`, r.p[3], 30]];
+  return `<div class="win"><figure><img src="${src(x[4],1)}" alt="${name(x)}"></figure><div><h3>${x[0]} <span>${x[1]}</span></h3>
+  <div class="who">${flag(x[2])}${CN[x[2]]}, ${kg(x[3])}</div>
+  <ul class="why">${rows.map(([t,p,m]) => `<li><span>${t}</span><strong>${p.toFixed(1)} <small>/ ${m}</small></strong><u><i style="--w:${p/m*100}"></i></u></li>`).join('')}
+  <li><span><b>Total</b></span><strong style="color:var(--gold);font-size:34px">${r.t.toFixed(1)} <small>/ 100</small></strong></li></ul>`; };
+
+const bar = () => $('bar').innerHTML = D.map((r,j) => `<i class="${j < picks.length ? (picks[j] === r.w ? 'y' : 'n') : j === i ? 'now' : ''}"></i>`).join('');
+const show = id => ['ask','ans','end'].forEach(k => $(k).hidden = k !== id);
+const top = f => { $('play').scrollIntoView(); if (f) f.focus({preventScroll:true}); };
+const ask = f => { const r = D[i]; show('ask'); bar();
+  $('q').innerHTML = `Best ${r.s === 'M' ? 'male' : 'female'} of <em>${cont(r.c)}</em>?`;
+  $('three').innerHTML = r.n.map((x,j) => `<button type="button" data-j="${j}"><img src="${src(x[4])}" width="360" height="450" alt=""><span class="nm">${x[0]}<b>${x[1]}</b><small>${flag(x[2])}${kg(x[3])}</small></span></button>`).join('');
+  new Image().src = src(r.n[r.w][4], 1); if (D[i+1]) D[i+1].n.forEach(x => new Image().src = src(x[4]));
+  if (f) top($('q')); };
+$('three').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || picks.length > i) return;
+  const r = D[i], ok = +b.dataset.j === r.w; picks.push(+b.dataset.j); show('ans'); bar();
+  $('ah').textContent = ok ? 'You got it.' : 'Not this time.';
+  $('aw').innerHTML = card(r) + `<button type="button" class="btn" id="nx">${i === 9 ? 'See my score' : 'Next'}</button></div></div>`;
+  $('nx').onclick = () => { i++; i < 10 ? ask(1) : end(); };
+  top($('ah')); });
+const right = () => picks.filter((p,j) => p === D[j].w).length;
+const end = () => { const n = right(); show('end'); bar(); $('sc').innerHTML = `${n} <small>of 10</small>`;
+  $('et').textContent = n === 10 ? 'All 10. No fan did that during the vote.' : n === 9 ? 'That is as good as the best fans in the vote.' : 'The best fans in the vote picked 9.';
+  winners(); top($('eh')); };
+const winners = () => { $('winners').hidden = false; if ($('all').innerHTML) return;
+  const g = []; for (let k = 0; k < 10; k += 2) g.push(`<div class="cont"><h3>${cont(D[k].c)}</h3>${[k,k+1].map(q => { const r = D[q], x = r.n[r.w]; return `<div><img loading="lazy" src="${src(x[4],1)}" alt=""><span class="nm">${x[0]}<b>${x[1]}</b><small>${flag(x[2])}${CN[x[2]]}, ${kg(x[3])}</small></span></div>`; }).join('')}</div>`);
+  $('all').innerHTML = g.join(''); };
+$('skip').onclick = () => { winners(); $('winners').scrollIntoView(); $('wh').focus({preventScroll:true}); };
+$('again').onclick = () => { i = 0; picks = []; ask(1); };
+$('share').onclick = async () => { const text = `I picked ${right()} of the 10 TACTIQ Awards 2026 winners. How many can you pick?`, url = 'https://tactiq-analysis.github.io/awards/';
+  try { if (navigator.share) await navigator.share({text, url}); else { await navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Copied. Paste it to a friend'; } } catch (e) {} };
+ask();
+}
+</script>
+</body>
+</html>
