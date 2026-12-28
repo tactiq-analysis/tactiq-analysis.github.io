@@ -54,7 +54,9 @@ header nav{display:flex;align-items:center;gap:26px;font-size:16px}
 header nav a{text-decoration:none;padding:10px 0}
 header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 header .btn{min-height:44px;padding:8px 18px}
-@media(max-width:760px){header nav a:not(.btn){display:none}}
+header>a{flex:none}header nav a{white-space:nowrap}
+@media(max-width:960px){header nav a:not(.btn){display:none}}
+@media(max-width:360px){header img{width:122px;height:auto}header .btn{padding:8px 13px;font-size:15px}#wa{padding-left:12px;padding-right:12px;white-space:nowrap}}
 
 .hero{padding:0;position:relative;overflow:hidden;min-height:min(780px,calc(100svh - 64px));display:grid;align-items:center;background:#07080b}
 .hero figure{margin:0;position:absolute;inset:0 0 0 auto;width:min(76%,1500px)}
@@ -93,6 +95,8 @@ header .btn{min-height:44px;padding:8px 18px}
 .round .t{display:block;padding:12px 4px;background:var(--ink);color:var(--bone);font-size:clamp(13px,1.4vw,17px);font-weight:600;font-variant-numeric:tabular-nums}
 .round .answer .t{background:var(--red);color:#fff}
 .round .mine{outline:4px solid var(--ink);outline-offset:-4px}
+.key[hidden]{display:none}
+@media(max-width:760px){#guess{padding-top:30px;padding-bottom:36px}#guess .round button{height:172px;grid-template-rows:minmax(0,1fr) auto}#guess .round .bars{min-height:0}#guess .round{margin-top:18px}.round .t{font-size:13px;line-height:1.25;padding-left:12%!important;padding-right:12%!important;text-align:center}.round .bars{padding-top:10px}.round .bars i{font-size:19px}#guess .verdict{margin-top:14px}.verdict p{margin-top:8px}}
 .verdict{margin-top:24px;min-height:96px}
 .verdict h3{font-size:clamp(26px,3vw,40px)}
 .verdict p{margin-top:12px;max-width:44em}
@@ -360,6 +364,7 @@ const reveal = g => {
   const h = g === 0 ? 'You saw it. The first 30 seconds.' : 'It is the first 30 seconds.';
   const p = g === 3 ? 'She scores 31 and concedes 64 there. The last 30 seconds are her best: 115 scored, 64 conceded.' : 'She scores 31 and concedes 64 there. It is the only part of the round she loses.';
   $('verdict').innerHTML = `<h3>${h}</h3><p>${p} This is one page of the report.</p>`;
+  const v = $('verdict').getBoundingClientRect(); if (v.bottom > innerHeight - 90) scrollBy({top: v.bottom - innerHeight + 90, behavior: 'smooth'});
 };
 $('round').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) reveal(+b.dataset.i); });
 $('show').addEventListener('click', () => reveal(-1));
