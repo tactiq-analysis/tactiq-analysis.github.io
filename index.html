@@ -182,11 +182,23 @@ dialog button{border:2px solid var(--bone);background:none;color:inherit;border-
 .evs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
 .evs i{display:block;position:relative;width:100%;height:132px;flex:none;background:#fff;border-bottom:1px solid var(--line)}
 .evs i img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:172px;height:108px;max-width:none;object-fit:contain}
+.evs i b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:600 20px/1.2 Oswald,sans-serif;color:#6d6a63}
 .evs i img.fl{width:104px;max-width:none;height:78px;object-fit:none;box-shadow:0 0 0 1px var(--line)}
 .evs u{text-decoration:none;display:flex;flex-direction:column;gap:3px;padding:14px 16px 16px;flex:1}
 .evs strong{font:600 42px/1 Oswald,sans-serif}.evs strong small{font-size:17px;font-weight:400}
 .evs em{font-style:normal;font-weight:600;line-height:1.25;margin-top:8px}
 .evs span{font-size:14px;opacity:.82}
+.allev{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;margin-top:10px;padding:12px 18px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--bone);font:600 20px/1.2 Oswald,sans-serif}
+.allev svg{flex:none;transition:transform .2s}.allev[aria-expanded=true] svg{transform:rotate(180deg)}
+.allev[hidden]{display:none}
+@media(hover:hover){.allev:hover{background:var(--red);border-color:var(--red)}}
+.allev[aria-expanded=true]{position:sticky;top:74px;z-index:4;min-height:52px}
+.evs.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));overflow:visible;margin:0;padding:0}
+.evs.more[hidden]{display:none}
+.evs.more h3{grid-column:1/-1;margin:26px 0 4px;font-size:28px}
+.evs.more button{scroll-margin-top:90px}
+@media(max-width:760px){.evs.more{grid-template-columns:repeat(2,minmax(0,1fr))}.evs.more i{height:104px}.evs.more u{padding:10px 12px 12px}.evs.more strong{font-size:32px}.evs.more strong small{font-size:15px}.evs.more em{font-size:16px;overflow-wrap:break-word}}
+#f{scroll-margin-top:90px}
 .form{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);margin-top:36px;align-items:start}
 form{display:grid;gap:24px}
 fieldset{border:0;padding:0;margin:0}
@@ -317,6 +329,8 @@ footer .note{margin-top:24px}
   <h2>What are you preparing for?</h2>
   <p class="sub">Pick your next tournament. We start from there.</p>
   <div class="evs" id="evs" role="group" aria-label="Next tournaments"></div>
+  <div><button type="button" class="allev" id="allev" aria-expanded="false" aria-controls="more"><span id="allt">See all 2027 tournaments</span><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg></button>
+  <div class="evs more" id="more" role="group" aria-label="All other 2027 tournaments" hidden></div></div>
   <div class="form">
     <form id="f">
       <div><label class="l" for="ev">All 2027 tournaments</label><select id="ev"><option value="">Choose a tournament</option></select></div>
@@ -492,12 +506,19 @@ const E = [
 ];
 const FL = ["ad", "ae", "al", "at", "au", "ba", "be", "bf", "bg", "br", "ca", "ch", "cl", "cn", "eg", "es", "fi", "fr", "gb", "gr", "hn", "hr", "in", "ir", "it", "ke", "kr", "kz", "lu", "lv", "me", "mk", "ml", "mn", "nl", "np", "pe", "pf", "ph", "pl", "pt", "ro", "rs", "ru", "sa", "si", "tr", "us", "uz", "vn", "xx"];
 const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MF = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const day = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const now = new Date(); now.setHours(0,0,0,0);
 const span = (a,b) => { const x = day(a), y = day(b); return a === b ? `${x.getDate()} ${M[x.getMonth()]}` : x.getMonth() === y.getMonth() ? `${x.getDate()} to ${y.getDate()} ${M[x.getMonth()]}` : `${x.getDate()} ${M[x.getMonth()]} to ${y.getDate()} ${M[y.getMonth()]}`; };
 const up = E.map((e,i) => [...e, i]).filter(e => day(e[2]) >= now);
 const left = s => Math.round((day(s) - now) / 864e5);
-$('evs').innerHTML = up.slice(0,10).map(e => `<button type="button" data-i="${e[6]}" aria-pressed="false"><i>${e[5] ? `<img loading="lazy" src="img/ev-${e[5]}.webp" alt="">` : `<img loading="lazy" src="img/flags.webp" alt="" class="fl" style="object-position:-${FL.indexOf(e[4]) % 8 * 104}px -${(FL.indexOf(e[4]) >> 3) * 78}px">`}</i><u><strong>${left(e[2])} <small>${left(e[2]) === 1 ? 'day' : 'days'} left</small></strong><em>${esc(e[0])}</em><span>${esc(e[1])}, ${span(e[2],e[3])}</span></u></button>`).join('');
+const card = e => `<button type="button" data-i="${e[6]}" aria-pressed="false"><i>${e[5] ? `<img loading="lazy" src="img/ev-${e[5]}.webp" alt="">` : e[4] === 'xx' ? '<b>Host city soon</b>' : `<img loading="lazy" src="img/flags.webp" alt="" class="fl" style="object-position:-${FL.indexOf(e[4]) % 8 * 104}px -${(FL.indexOf(e[4]) >> 3) * 78}px">`}</i><u><strong>${left(e[2])} <small>${left(e[2]) === 1 ? 'day' : 'days'} left</small></strong><em>${esc(e[0])}</em><span>${esc(e[1])}, ${span(e[2],e[3])}</span></u></button>`;
+$('evs').innerHTML = up.slice(0,10).map(card).join('');
+const later = up.slice(10);
+$('allev').hidden = !later.length;
+const openAll = o => { if (o && !$('more').innerHTML) { let m = -1; $('more').innerHTML = later.map(e => { const k = day(e[2]).getMonth(), h = k === m ? '' : `<h3>${MF[m = k]}</h3>`; return h + card(e); }).join(''); press(); }
+  $('more').hidden = !o; $('allev').setAttribute('aria-expanded', o); $('allt').textContent = o ? 'Show fewer' : 'See all 2027 tournaments'; };
+$('allev').addEventListener('click', () => { const o = $('more').hidden; openAll(o); if (!o) $('evs').scrollIntoView({behavior: 'instant', block: 'center'}); });
 { let g = ''; for (const [m,l] of Map.groupBy ? Map.groupBy(up, e => day(e[2]).getMonth()) : up.reduce((a,e) => { const k = day(e[2]).getMonth(); a.has(k) ? a.get(k).push(e) : a.set(k,[e]); return a; }, new Map())) g += `<optgroup label="${M[m]} 2027">${l.map(e => `<option value="${e[6]}">${esc(e[0])} (${span(e[2],e[3])})</option>`).join('')}</optgroup>`;
   $('ev').insertAdjacentHTML('beforeend', g + '<option value="x">Another tournament</option>'); }
 const O = { role:['Athlete','Coach'], want:['My own matches','An opponent','Both'], num:['6','9','12','24','Not sure yet'] };
@@ -517,7 +538,7 @@ const build = () => {
   const t = L.join('\n');
   $('pre').textContent = t;
   $('wa').href = 'https://wa.me/201099464949?text=' + encodeURIComponent(t);
-  $('evs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === $('ev').value));
+  press();
   try { localStorage.setItem(KEY, JSON.stringify({role,want,num,wt:$('wt').value,co:$('co').value,nm:$('nm').value,go:$('go').value,ev:e ? e[0] : $('ev').value})); } catch {}
 };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) {
@@ -527,6 +548,9 @@ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) {
 } } catch {}
 $('f').addEventListener('input', e => { build(); });
 $('f').addEventListener('submit', e => e.preventDefault());
+const press = () => document.querySelectorAll('.evs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === $('ev').value));
+/* a pick from the long list closes it and goes to the form, where the choice shows */
+$('more').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('ev').value = b.dataset.i; build(); openAll(false); $('f').scrollIntoView({behavior: 'instant'}); });
 $('evs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('ev').value = $('ev').value === b.dataset.i ? '' : b.dataset.i; build(); });
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('pre').textContent); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select the text above to copy it'; } setTimeout(() => $('copy').textContent = 'Copy the message', 2500); };
 build();
