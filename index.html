@@ -79,33 +79,45 @@ header>a{flex:none}header nav a{white-space:nowrap}
 }
 
 /* the guess */
-#guess .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.round{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-top:34px}
-.round button{border:0;background:#fff;border-radius:6px;padding:0;height:clamp(250px,33vw,370px);display:grid;grid-template-rows:1fr auto;overflow:hidden;transition:transform .15s}
-.round button:not([disabled]):hover{transform:translateY(-4px)}
-.round button[disabled]{cursor:default}
-.round .q{display:grid;place-items:center;font:600 clamp(48px,8vw,104px)/1 Oswald,sans-serif;color:#cfc9bc}
-.round .bars{display:none;align-items:end;justify-content:center;gap:clamp(4px,.8vw,12px);padding:14px clamp(6px,1.6vw,24px) 0}
-.round .bars i{flex:1;max-width:84px;display:block;position:relative;background:var(--blue);height:calc(var(--h)*1%);transform-origin:bottom;font:600 clamp(20px,2.6vw,34px)/1 Oswald,sans-serif;font-style:normal;color:var(--ink)}
-.round .bars i+i{background:var(--red)}
-.round .bars b{position:absolute;bottom:calc(100% + 6px);left:-12px;right:-12px;text-align:center;font-weight:600}
-.round.open .q{display:none}.round.open .bars{display:flex}
-.round.open .bars i{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes grow{from{transform:scaleY(0)}}
-.round .t{display:block;padding:12px 4px;background:var(--ink);color:var(--bone);font-size:clamp(13px,1.4vw,17px);font-weight:600;font-variant-numeric:tabular-nums}
-.round .answer .t{background:var(--red);color:#fff}
-.round .mine{outline:4px solid var(--ink);outline-offset:-4px}
-.key[hidden]{display:none}
-@media(max-width:760px){#guess{padding-top:30px;padding-bottom:36px}#guess .round button{height:172px;grid-template-rows:minmax(0,1fr) auto}#guess .round .bars{min-height:0}#guess .round{margin-top:18px}.round .t{font-size:13px;line-height:1.25;padding-left:12%!important;padding-right:12%!important;text-align:center}.round .bars{padding-top:10px}.round .bars i{font-size:19px}#guess .verdict{margin-top:14px}.verdict p{margin-top:8px}}
-.verdict{margin-top:24px;min-height:96px}
-.verdict h3{font-size:clamp(26px,3vw,40px)}
-.verdict p{margin-top:12px;max-width:44em}
-#guess .note{margin-top:20px}
+#guess .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:20px clamp(24px,6vw,90px);align-items:center}
+#guess .note{margin-top:14px}
+.gr{display:grid;gap:12px}
+.round{display:grid;gap:12px}
+.round button{border:2px solid var(--ink);background:#fff;border-radius:6px;min-height:92px;padding:14px 18px;text-align:left;display:grid;align-content:center;gap:10px;transition:background .15s,color .15s}
+.round button:not([disabled]):hover{background:var(--ink);color:var(--bone)}
+.round button[disabled]{cursor:default;color:inherit}
+.round .h{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 clamp(24px,2.4vw,32px)/1.1 Oswald,sans-serif}
+.round em{font:600 16px/1.2 Inter,sans-serif;text-align:right}
+.round em:empty{display:none}
+.ask{display:inline-block;background:var(--red);color:#fff;font:600 16px/1 Inter,sans-serif;padding:8px 12px;border-radius:4px;margin-bottom:12px}
+.pk{font:600 24px/1.1 Oswald,sans-serif;display:flex;align-items:center;gap:10px}.pk svg{animation:nudge 1.1s ease-in-out infinite alternate}@keyframes nudge{to{transform:translateY(5px)}}
+.pk[hidden]{display:none}
+.round .h>span{display:flex;align-items:center;gap:12px}
+.round .l{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font:600 21px/1 Oswald,sans-serif}
+.round button:not([disabled]):hover .l{background:var(--red)}
+.round.open .l{display:none}
+@media(prefers-reduced-motion:reduce){.pk svg{animation:none}}
+.round .bars{display:none;gap:5px}
+.round .bars i{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;font:400 15px/1 Inter,sans-serif}
+.round .bars b{display:block;width:calc(var(--w)*1%);min-width:34px;height:26px;padding-right:7px;background:var(--blue);color:#fff;font:600 17px/26px Oswald,sans-serif;text-align:right;transform-origin:left}
+.round .bars i+i b{background:var(--red)}
+.round.open button{border-color:var(--line)}
+.round.open .bars{display:grid}
+.round.open .bars b{animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.round.open .answer{border-color:var(--red)}.round .answer em{color:#c72a26}
+#you{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:14px}
+#you[hidden]{display:none}
+#you .btn{flex:none;white-space:nowrap}
+.round s{display:grid;grid-template-columns:1fr 2fr 1fr;gap:3px;width:clamp(96px,32%,150px);text-decoration:none}.round s u{height:14px;border-radius:2px;background:var(--line)}.round s .f{background:var(--red)}.round.open s{display:none}
+@media(max-width:359px){.round s{display:none}.round button{min-height:64px!important}.round.open button{gap:6px!important}}
+#you b{font:600 24px/1.15 Oswald,sans-serif}
+@media(max-width:760px){#guess{padding-top:26px;padding-bottom:34px}#guess .wrap{grid-template-columns:minmax(0,1fr);gap:16px}#guess .sub{margin-top:10px;font-size:17px}#guess .note{margin-top:6px}#you{grid-column:1}#you .btn{padding:10px 16px;min-height:50px;white-space:nowrap}#you b{font-size:21px}
+ .ask{margin-bottom:8px;font-size:14px;padding:6px 10px}.round button{min-height:72px;padding:9px 14px;gap:8px}.round .bars b{height:22px;line-height:22px}}
 .key{display:flex;gap:20px;font-size:15px}
 .key span::before,.sw::before{content:"";display:inline-block;width:13px;height:13px;background:var(--blue);margin-right:7px;vertical-align:-1px}
 .key span+span::before,.sw.r::before{background:var(--red)}
 .link{border:0;background:none;min-height:44px;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:700px){#guess .top{grid-template-columns:minmax(0,1fr)}}
 
 /* the check */
 .check{list-style:none;margin:34px 0 0;padding:0}
@@ -249,13 +261,11 @@ footer .note{margin-top:24px}
 </section>
 
 <section id="guess"><div class="wrap">
-  <div class="top"><div>
-    <h2>Our report finds where the points go</h2>
-    <p class="sub">An example: Elena, ten matches, 25 rounds. In which part of the round does she lose her points? Tap your guess.</p>
-  </div><div class="key" id="key" hidden><span>Scored</span><span>Conceded</span></div></div>
-  <div class="round" id="round"></div>
-  <div class="verdict" id="verdict" aria-live="polite"><button class="link" id="show" type="button">Show the answer</button></div>
-  <p class="note">Sample data. Elena is not a real athlete.</p>
+  <div><span class="ask" id="ask">Quick question</span><h2 id="gq" aria-live="polite">When does Elena lose her points?</h2>
+    <p class="sub" id="gs">One round is 2 minutes.</p>
+    <p class="note">Elena is an invented athlete. Sample data.</p></div>
+  <div class="gr"><p class="pk" id="pk">Pick one <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#E3342F" stroke-width="3.5" aria-hidden="true"><path d="M10 1v18M2 11l8 8 8-8"/></svg></p><div class="round" id="round"></div></div>
+  <div id="you" hidden><b>And you?</b><a class="btn" href="#start">Get your analysis</a></div>
 </div></section>
 
 <section class="dark"><div class="wrap">
@@ -353,21 +363,16 @@ footer .note{margin-top:24px}
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* 1. Guess: points by part of the round (sample report, page 6) */
-const parts = [['0:00 to 0:30',31,64],['0:30 to 1:00',53,46],['1:00 to 1:30',45,32],['1:30 to 2:00',115,64]];
-$('round').innerHTML = parts.map(([t,s,c],i) => `<button type="button" data-i="${i}" aria-label="${t}"><span class="q">?</span><span class="bars"><i style="--h:${s/115*82}"><b>${s}</b></i><i style="--h:${c/115*82};animation-delay:.12s"><b>${c}</b></i></span><span class="t">${t}</span></button>`).join('');
-const reveal = g => {
-  const bs = [...$('round').children];
-  $('round').classList.add('open'); $('key').hidden = false;
-  bs.forEach((b,i) => { b.disabled = true; b.setAttribute('aria-label', `${parts[i][0]}: ${parts[i][1]} scored, ${parts[i][2]} conceded`); });
-  bs[0].classList.add('answer'); if (g > 0) bs[g].classList.add('mine');
-  const h = g === 0 ? 'You saw it. The first 30 seconds.' : 'It is the first 30 seconds.';
-  const p = g === 3 ? 'She scores 31 and concedes 64 there. The last 30 seconds are her best: 115 scored, 64 conceded.' : 'She scores 31 and concedes 64 there. It is the only part of the round she loses.';
-  $('verdict').innerHTML = `<h3>${h}</h3><p>${p} This is one page of the report.</p>`;
-  const v = $('verdict').getBoundingClientRect(); if (v.bottom > innerHeight - 90) scrollBy({top: v.bottom - innerHeight + 90, behavior: 'smooth'});
-};
-$('round').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) reveal(+b.dataset.i); });
-$('show').addEventListener('click', () => reveal(-1));
+/* 1. Guess: points by part of the round (sample report, page 6). Middle = 0:30 to 1:30. */
+const parts = [['At the start',31,64],['In the middle',98,78],['At the end',115,64]];
+$('round').innerHTML = parts.map(([t,a,b],i) => `<button type="button" data-i="${i}"><span class="h"><span><b class="l">${'ABC'[i]}</b>${t}</span><s aria-hidden="true">${[0,1,2].map(k => `<u class="${k === i ? 'f' : ''}"></u>`).join('')}</s><em></em></span><span class="bars"><i>Elena<b style="--w:${a/115*100}">${a}</b></i><i>Opponents<b style="--w:${b/115*100}">${b}</b></i></span></button>`).join('');
+$('round').addEventListener('click', e => { const g = e.target.closest('button'); if (!g || g.disabled) return;
+  $('round').classList.add('open');
+  [...$('round').children].forEach((b,i) => { b.disabled = true; b.classList.toggle('answer', !i); b.querySelector('em').textContent = i ? 'She wins here' : 'She loses here'; });
+  $('gq').textContent = g.dataset.i === '0' ? 'Yes! At the start.' : 'No. At the start.';
+  $('gs').textContent = 'Points scored in 10 matches:';
+  $('you').hidden = false; $('pk').hidden = true; $('ask').textContent = 'Answer';
+  if ($('guess').getBoundingClientRect().top < 0) $('guess').scrollIntoView(); });
 
 /* 2. Coach's feeling against the count (sample report, page 14) */
 $('check').innerHTML = [
@@ -528,7 +533,7 @@ build();
 /* 5. Phone button: after the first screen, not over the form */
 if ('IntersectionObserver' in window) {
   const seen = new Map(), io = new IntersectionObserver(l => { l.forEach(x => seen.set(x.target, x.isIntersecting)); $('stick').classList.toggle('on', ![...seen.values()].some(Boolean)); });
-  [document.querySelector('.hero'), $('start'), document.querySelector('footer')].forEach(x => io.observe(x));
+  [document.querySelector('.hero'), $('guess'), $('start'), document.querySelector('footer')].forEach(x => io.observe(x));
 }
 }
 </script>

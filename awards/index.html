@@ -63,6 +63,8 @@ header>a{flex:none}header nav a{white-space:nowrap}
 /* the pick */
 #play{padding-top:34px;min-height:min(780px,calc(100svh - 64px))}#play:has(#end:not([hidden])){min-height:0}
 .bar{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:26px}
+.pk{display:block;font-size:.62em;color:var(--bone,#F2EFE8);margin-top:12px}
+.cnt{font-weight:600;color:var(--gold);margin-bottom:8px}
 .bar i{height:6px;border-radius:3px;background:var(--line)}
 .bar i.now{background:var(--bone)}.bar i.y{background:var(--gold)}.bar i.n{background:var(--red)}
 #q em{font-style:normal;color:var(--gold)}
@@ -137,7 +139,7 @@ footer .note{font-size:14px;color:#a5a197;margin-top:22px}
 </section>
 
 <section id="play"><div class="wrap">
-  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="cnt" id="cnt"></div><div class="bar" id="bar" aria-hidden="true"></div>
   <div id="ask"><h2 id="q" tabindex="-1"></h2><div class="three" id="three"></div></div>
   <div id="ans" hidden><h2 id="ah" tabindex="-1"></h2><div id="aw"></div></div>
   <div id="end" hidden><h2 tabindex="-1" id="eh">You picked</h2><div class="score" id="sc"></div><p id="et"></p>
@@ -184,11 +186,11 @@ const card = r => { const x = r.n[r.w], md = ['','s','b'];
   <ul class="why">${rows.map(([t,p,m]) => `<li><span>${t}</span><strong>${p.toFixed(1)} <small>/ ${m}</small></strong><u><i style="--w:${p/m*100}"></i></u></li>`).join('')}
   <li><span><b>Total</b></span><strong style="color:var(--gold);font-size:34px">${r.t.toFixed(1)} <small>/ 100</small></strong></li></ul>`; };
 
-const bar = () => $('bar').innerHTML = D.map((r,j) => `<i class="${j < picks.length ? (picks[j] === r.w ? 'y' : 'n') : j === i ? 'now' : ''}"></i>`).join('');
+const bar = () => { $('cnt').textContent = i < 10 ? `${i + 1} of 10` : ''; $('bar').innerHTML = D.map((r,j) => `<i class="${j < picks.length ? (picks[j] === r.w ? 'y' : 'n') : j === i ? 'now' : ''}"></i>`).join(''); };
 const show = id => ['ask','ans','end'].forEach(k => $(k).hidden = k !== id);
 const top = f => { $('play').scrollIntoView(); if (f) f.focus({preventScroll:true}); };
 const ask = f => { const r = D[i]; show('ask'); bar();
-  $('q').innerHTML = `Best ${r.s === 'M' ? 'male' : 'female'} of <em>${cont(r.c)}</em>?`;
+  $('q').innerHTML = `Who won Best ${r.s === 'M' ? 'Male' : 'Female'} of <em>${cont(r.c)}</em>? <span class="pk">Pick one</span>`;
   $('three').innerHTML = r.n.map((x,j) => `<button type="button" data-j="${j}"><img src="${src(x[4])}" width="360" height="450" alt=""><span class="nm">${x[0]}<b>${x[1]}</b><small>${flag(x[2])}${kg(x[3])}</small></span></button>`).join('');
   new Image().src = src(r.n[r.w][4], 1); if (D[i+1]) D[i+1].n.forEach(x => new Image().src = src(x[4]));
   if (f) top($('q')); };
