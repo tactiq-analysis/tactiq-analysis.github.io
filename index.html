@@ -33,7 +33,8 @@ p{margin:0;text-wrap:pretty}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;padding:0;align-items:stretch;border-radius:0}
+h1:focus,h2:focus,h3:focus{outline:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .wrap{max-width:1240px;margin:auto}
 section{padding:clamp(56px,8vw,112px) var(--pad)}
@@ -139,7 +140,7 @@ header>a{flex:none}header nav a{white-space:nowrap}
 .shelf img{width:100%;aspect-ratio:16/9;border-radius:6px;background:#e4e0d6;box-shadow:0 0 0 1px var(--line)}
 .shelf span{display:block;margin-top:12px;font:600 21px/1.2 Oswald,sans-serif}
 .arrows{display:flex;gap:10px;margin-top:6px;align-items:center}
-.arrows button{width:50px;height:50px;border:2px solid var(--ink);background:none;border-radius:4px;font-size:22px;line-height:1}
+.arrows button{flex:none;display:grid;place-items:center;width:50px;height:50px;border:2px solid var(--ink);background:none;border-radius:4px;font-size:22px;line-height:1}
 .arrows button:hover{background:var(--ink);color:var(--bone)}
 dialog{border:0;padding:0;background:var(--ink);color:var(--bone);width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}
 dialog .bar{position:sticky;left:0;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--pad);font-weight:600}
@@ -179,9 +180,9 @@ dialog button{border:2px solid var(--bone);background:none;color:inherit;border-
 .evs button{flex:0 0 226px;scroll-snap-align:start;text-align:left;border:2px solid var(--line);background:#fff;border-radius:6px;padding:0;display:flex;flex-direction:column;overflow:hidden}
 .evs button:hover{border-color:var(--ink)}
 .evs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
-.evs i{display:grid;place-items:center;height:132px;background:#fff;border-bottom:1px solid var(--line)}
-.evs i img{max-width:172px;max-height:112px;width:auto;height:auto}
-.evs i img.fl{width:104px;height:78px;object-fit:none;box-shadow:0 0 0 1px var(--line)}
+.evs i{display:block;position:relative;width:100%;height:132px;flex:none;background:#fff;border-bottom:1px solid var(--line)}
+.evs i img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:172px;height:108px;max-width:none;object-fit:contain}
+.evs i img.fl{width:104px;max-width:none;height:78px;object-fit:none;box-shadow:0 0 0 1px var(--line)}
 .evs u{text-decoration:none;display:flex;flex-direction:column;gap:3px;padding:14px 16px 16px;flex:1}
 .evs strong{font:600 42px/1 Oswald,sans-serif}.evs strong small{font-size:17px;font-weight:400}
 .evs em{font-style:normal;font-weight:600;line-height:1.25;margin-top:8px}
